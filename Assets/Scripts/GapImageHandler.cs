@@ -7,11 +7,12 @@ public class GapImageHandler : MonoBehaviour
     [SerializeField] private RectTransform gapImagePrefab;
     [SerializeField] private Transform parentUiObject;
     [SerializeField] private Transform parentGapImages;
-    [SerializeField] private BasePositionProvider[] basePositionProviders;
     [SerializeField] private Color[] imageColors;
 
 
     List<RectTransform> instantiatedRectTransforms = new();
+
+    private BasePositionProvider[] basePositionProviders;
 
 
     private void Start()
@@ -36,17 +37,8 @@ public class GapImageHandler : MonoBehaviour
             RectTransform instantiatedRectTransform = Instantiate(gapImagePrefab, parentGapImages);
             instantiatedRectTransform.gameObject.name = $"Gap Image {i + 1}";
 
-            instantiatedRectTransform.GetComponent<Image>().color = imageColors[i];
-
-            float middlePoint = (basePositionProviders[i + 1].XPosition + basePositionProviders[i].XPosition) * 0.5f;
-            instantiatedRectTransform.localPosition = new Vector3(middlePoint, basePositionProviders[i].YPosition, 0f);
-
-            float distance = Mathf.Abs(basePositionProviders[i + 1].XPosition - basePositionProviders[i].XPosition);
-            instantiatedRectTransform.sizeDelta = new Vector2(distance, instantiatedRectTransform.sizeDelta.y);
-
-            instantiatedRectTransforms.Add(instantiatedRectTransform);
-
-            Debug.Log($"[{instantiatedRectTransform.gameObject.name}] -- Instantiated image bound objects: {basePositionProviders[i].gameObject.name}, {basePositionProviders[i + 1].gameObject.name}");
+            GapImage gapImage = instantiatedRectTransform.GetComponent<GapImage>();
+            gapImage.Init(basePositionProviders[i], basePositionProviders[i + 1], imageColors[i]);
         }
 
         Debug.Log($"Instantiated {instantiatedRectTransforms.Count} gap images.");

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class BasePositionProvider : MonoBehaviour, IDragPositionProvider
@@ -7,4 +8,5 @@ public class BasePositionProvider : MonoBehaviour, IDragPositionProvider
     public float XSize => rectTransform.sizeDelta.x;
     public float XPosition => rectTransform.localPosition.x;
     public float YPosition => rectTransform.localPosition.y;
+
 }

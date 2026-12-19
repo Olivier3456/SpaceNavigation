@@ -1,15 +1,9 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public interface IDragPositionProvider
-{
-    public float XSize { get; }
-    public float XPosition { get; }
-    public float YPosition { get; }
-}
-
-public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler
+public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, IDragEventSender
 {
     [SerializeField] private RectTransform allPositionsProvidersParent;
 
@@ -17,6 +11,8 @@ public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler
     private Vector2 pointerOffset;
 
     private List<IDragPositionProvider> dragPositionProviders = new();
+
+    public event EventHandler onPositionChanged;
 
 
     private void Awake()
@@ -89,6 +85,8 @@ public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler
             rectTransform.localPosition = new(newPosX,
                                               rectTransform.localPosition.y,
                                               rectTransform.localPosition.z);
+
+            onPositionChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 }
