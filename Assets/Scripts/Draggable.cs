@@ -11,7 +11,10 @@ public interface IDragPositionProvider
 public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IDragPositionProvider
 {
     [SerializeField] private RectTransform rectTransform;
-
+    [Tooltip("Minimum distance between the image and the screen edges, in Canvas units.")]
+    [SerializeField] private float leftScreenMargin = 0f;
+    [SerializeField] private float rightScreenMargin = 0f;
+   
     private RectTransform parentRect;
     private Vector2 pointerOffset;
 
@@ -84,6 +87,14 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IDragPo
                 {
                     minX = Mathf.Max(minX, otherPosX + minDistance);
                 }
+            }
+
+            // Screen edges converted into the parent's local space, minus the margins, so the image stays inside
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, new Vector2(0f, eventData.position.y), eventData.pressEventCamera, out Vector2 screenLeft)
+                && RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, new Vector2(Screen.width, eventData.position.y), eventData.pressEventCamera, out Vector2 screenRight))
+            {
+                minX = Mathf.Max(minX, screenLeft.x + leftScreenMargin + (XSize * 0.5f));
+                maxX = Mathf.Min(maxX, screenRight.x - rightScreenMargin - (XSize * 0.5f));
             }
 
             newPosX = Mathf.Clamp(newPosX, minX, maxX);
