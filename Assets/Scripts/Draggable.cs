@@ -1,11 +1,10 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public interface IDragPositionProvider
 {
-    public Vector2 Size { get; }
+    public float XSize { get; }
     public float XPosition { get; }
 }
 
@@ -18,7 +17,7 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IDragPo
 
     private List<IDragPositionProvider> dragPositionProviders = new();
 
-    public Vector2 Size => rectTransform.sizeDelta;
+    public float XSize => rectTransform.sizeDelta.x;
     public float XPosition => rectTransform.localPosition.x;
 
 
@@ -50,9 +49,6 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IDragPo
     }
 
 
-
-
-
     public void OnBeginDrag(PointerEventData eventData)
     {
         // Offset between the clicked point and the image position, so the image doesn't "jump" under the cursor
@@ -68,36 +64,33 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IDragPo
         // Pointer position converted into the parent's local space: independent of the Canvas scale
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, eventData.position, eventData.pressEventCamera, out Vector2 localPointer))
         {
-            Vector2 localPointerX = new(localPointer.x, 0f);
-            Vector2 pointerOffsetX = new(pointerOffset.x, 0f);
-            Vector2 currentPos = rectTransform.localPosition;
-            Vector2 newPos = localPointerX + pointerOffsetX;
+            float currentPosX = rectTransform.localPosition.x;
+            float newPosX = localPointer.x + pointerOffset.x;
+
+            // Allowed range, based on which side of each neighbour the image currently is
+            float minX = float.NegativeInfinity;
+            float maxX = float.PositiveInfinity;
 
             for (int i = 0; i < dragPositionProviders.Count; i++)
             {
-                Vector2 myBounds = new(newPos.x - (Size.x * 0.5f),
-                                       newPos.x + (Size.x * 0.5f));
+                float otherPosX = dragPositionProviders[i].XPosition;
+                float minDistance = (dragPositionProviders[i].XSize * 0.5f) + (XSize * 0.5f);
 
-                Vector2 otherObjectBounds = new(dragPositionProviders[i].XPosition - (dragPositionProviders[i].Size.x * 0.5f),
-                                                dragPositionProviders[i].XPosition + (dragPositionProviders[i].Size.x * 0.5f));
-
-                // Images ovelapping.
-                if (myBounds.x < otherObjectBounds.y && myBounds.y > otherObjectBounds.x)
+                if (otherPosX >= currentPosX)
                 {
-                    return;
+                    maxX = Mathf.Min(maxX, otherPosX - minDistance);
                 }
-
-                if (currentPos.x < dragPositionProviders[i].XPosition && newPos.x > dragPositionProviders[i].XPosition)
+                else
                 {
-                    return;
-                }
-                if (currentPos.x > dragPositionProviders[i].XPosition && newPos.x < dragPositionProviders[i].XPosition)
-                {
-                    return;
+                    minX = Mathf.Max(minX, otherPosX + minDistance);
                 }
             }
 
-            rectTransform.localPosition = newPos;
+            newPosX = Mathf.Clamp(newPosX, minX, maxX);
+
+            rectTransform.localPosition = new(newPosX,
+                                              rectTransform.localPosition.y,
+                                              rectTransform.localPosition.z);
         }
     }
 }
