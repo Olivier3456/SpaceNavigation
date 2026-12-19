@@ -6,22 +6,17 @@ public interface IDragPositionProvider
 {
     public float XSize { get; }
     public float XPosition { get; }
+    public float YPosition { get; }
 }
 
-public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IDragPositionProvider
+public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler
 {
-    [SerializeField] private RectTransform rectTransform;
-    [Tooltip("Minimum distance between the image and the screen edges, in Canvas units.")]
-    // [SerializeField] private float leftScreenMargin = 0f;
-    // [SerializeField] private float rightScreenMargin = 0f;
-   
+    [SerializeField] private RectTransform allPositionsProvidersParent;
+
     private RectTransform parentRect;
     private Vector2 pointerOffset;
 
     private List<IDragPositionProvider> dragPositionProviders = new();
-
-    public float XSize => rectTransform.sizeDelta.x;
-    public float XPosition => rectTransform.localPosition.x;
 
 
     private void Awake()
@@ -32,11 +27,11 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IDragPo
 
     private void Start()
     {
-        IDragPositionProvider[] allDragPositionProviders = parentRect.GetComponentsInChildren<IDragPositionProvider>();
+        IDragPositionProvider[] allDragPositionProviders = allPositionsProvidersParent.GetComponentsInChildren<IDragPositionProvider>();
 
         if (allDragPositionProviders.Length == 1)
         {
-            Debug.LogWarning("Only this IDragPositionProvider is attached on this GameObject.");
+            Debug.LogWarning("Only this IDragPositionProvider has been found.");
         }
         else if (allDragPositionProviders.Length > 1)
         {
@@ -47,7 +42,7 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IDragPo
                     dragPositionProviders.Add(allDragPositionProviders[i]);
                 }
             }
-            Debug.Log($"Found {dragPositionProviders.Count} other IDragPositionProviders on this GameObject.");
+            Debug.Log($"Found {dragPositionProviders.Count} other IDragPositionProviders.");
         }
     }
 
@@ -88,14 +83,6 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IDragPo
                     minX = Mathf.Max(minX, otherPosX + minDistance);
                 }
             }
-
-            // Screen edges converted into the parent's local space, minus the margins, so the image stays inside
-            // if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, new Vector2(0f, eventData.position.y), eventData.pressEventCamera, out Vector2 screenLeft)
-            //     && RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, new Vector2(Screen.width, eventData.position.y), eventData.pressEventCamera, out Vector2 screenRight))
-            // {
-            //     minX = Mathf.Max(minX, screenLeft.x + leftScreenMargin + (XSize * 0.5f));
-            //     maxX = Mathf.Min(maxX, screenRight.x - rightScreenMargin - (XSize * 0.5f));
-            // }
 
             newPosX = Mathf.Clamp(newPosX, minX, maxX);
 
