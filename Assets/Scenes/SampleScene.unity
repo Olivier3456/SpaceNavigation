@@ -346,18 +346,13 @@ MonoBehaviour:
   gapImagePrefab: {fileID: 7075355820163929271, guid: 33e0c5e1dbab9da4f80aafde7f13b08c, type: 3}
   parentUiObject: {fileID: 238677910}
   parentGapImages: {fileID: 786149314}
-  basePositionProviders:
-  - {fileID: 1361635958}
-  - {fileID: 1649217612}
-  - {fileID: 219813531}
-  - {fileID: 1121928945}
-  - {fileID: 997251791}
   imageColors:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 0.05301428, g: 1, b: 0, a: 1}
   - {r: 0, g: 0, b: 1, a: 1}
   - {r: 1, g: 0, b: 0.939672, a: 1}
   - {r: 0.9930656, g: 1, b: 0, a: 1}
+  limitDrag: 0
 --- !u!4 &251503847
 Transform:
   m_ObjectHideFlags: 0
@@ -1153,6 +1148,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 330585546}
   - {fileID: 410087041}
-  - {fileID: 238677910}
   - {fileID: 1754790213}
+  - {fileID: 238677910}
   - {fileID: 251503847}

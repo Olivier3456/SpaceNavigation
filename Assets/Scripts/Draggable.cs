@@ -96,10 +96,13 @@ public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, 
                 }
             }
 
-            // Extra limits, e.g. adjacent gap images that can't shrink below their fill size
-            for (int i = 0; i < dragLimiters.Count; i++)
+            if (GapImageHandler.LimitDrag)
             {
-                dragLimiters[i].ApplyDragLimits(this, ref minX, ref maxX);
+                // Extra limits, e.g. adjacent gap images that can't shrink below their fill size
+                for (int i = 0; i < dragLimiters.Count; i++)
+                {
+                    dragLimiters[i].ApplyDragLimits(this, ref minX, ref maxX);
+                }
             }
 
             newPosX = Mathf.Clamp(newPosX, minX, maxX);
