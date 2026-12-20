@@ -53,6 +53,7 @@ public class GapImage : MonoBehaviour
     {
         SetBackgroundImagePositionAndSize();
         UpdateFillImagePositionAndSize();
+        UpdateFillAmountAfterDrag();
     }
 
 
@@ -81,6 +82,13 @@ public class GapImage : MonoBehaviour
             fillImageSizeX = backgroundImageSizeX;
             fillImage.rectTransform.sizeDelta = new(fillImageSizeX, fillImage.rectTransform.sizeDelta.y);
         }
+    }
+
+
+    private void UpdateFillAmountAfterDrag()
+    {
+        float backgroundImageSizeX = backgroundImage.rectTransform.sizeDelta.x;
+        float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
         fillAmount = fillImageSizeX / backgroundImageSizeX;
         Debug.Log($"New fill amout for image {gameObject.name}: {fillAmount}.");
     }
