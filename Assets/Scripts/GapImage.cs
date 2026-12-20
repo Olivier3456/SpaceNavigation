@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class GapImage : MonoBehaviour
 {
-    [SerializeField] private RectTransform rectTransform;
+    // [SerializeField] private RectTransform rectTransform;
     [SerializeField] private Image backgroundImage;
     [SerializeField] private Image fillImage;
     [SerializeField, Range(0f, 1f)] private float fillAmount = 0.5f;
@@ -21,7 +21,7 @@ public class GapImage : MonoBehaviour
         set
         {
             fillAmount = value;
-            SetFillImagePositionAndSize();
+            InitFillImagePositionAndSize();
         }
     }
 
@@ -45,28 +45,43 @@ public class GapImage : MonoBehaviour
         fillImage.color = color;
 
         SetBackgroundImagePositionAndSize();
-        SetFillImagePositionAndSize();
+        InitFillImagePositionAndSize();
     }
 
 
     private void OnDrag(object sender, EventArgs args)
     {
         SetBackgroundImagePositionAndSize();
-        SetFillImagePositionAndSize();
+        UpdateFillImagePositionAndSize();
     }
 
 
     private void SetBackgroundImagePositionAndSize()
     {
         float middlePoint = (dragPositionProviderRight.XPosition + dragPositionProviderLeft.XPosition) * 0.5f;
-        rectTransform.localPosition = new Vector3(middlePoint, dragPositionProviderLeft.YPosition, 0f);
+        backgroundImage.rectTransform.localPosition = new Vector3(middlePoint, dragPositionProviderLeft.YPosition, 0f);
 
         float distance = Mathf.Abs(dragPositionProviderRight.XPosition - dragPositionProviderLeft.XPosition);
-        rectTransform.sizeDelta = new Vector2(distance, rectTransform.sizeDelta.y);
+        backgroundImage.rectTransform.sizeDelta = new Vector2(distance, backgroundImage.rectTransform.sizeDelta.y);
     }
 
-    private void SetFillImagePositionAndSize()
+
+    private void InitFillImagePositionAndSize()
     {
-        fillImage.rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x * fillAmount, rectTransform.sizeDelta.y);
+        fillImage.rectTransform.sizeDelta = new Vector2(backgroundImage.rectTransform.sizeDelta.x * fillAmount, backgroundImage.rectTransform.sizeDelta.y);
+    }
+
+
+    private void UpdateFillImagePositionAndSize()
+    {
+        float backgroundImageSizeX = backgroundImage.rectTransform.sizeDelta.x;
+        float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
+        if (fillImageSizeX > backgroundImageSizeX)
+        {
+            fillImageSizeX = backgroundImageSizeX;
+            fillImage.rectTransform.sizeDelta = new(fillImageSizeX, fillImage.rectTransform.sizeDelta.y);
+        }
+        fillAmount = fillImageSizeX / backgroundImageSizeX;
+        Debug.Log($"New fill amout for image {gameObject.name}: {fillAmount}.");
     }
 }
