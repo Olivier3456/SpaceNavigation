@@ -9,9 +9,19 @@ public class GapImage : MonoBehaviour, IDragLimiter
     [SerializeField] private Image fillImage;
     [SerializeField, Range(0f, 1f)] private float fillAmount = 0.5f;
 
+    [SerializeField] private bool limitDrag = true;
+
 
     private IDragPositionProvider dragPositionProviderLeft;
     private IDragPositionProvider dragPositionProviderRight;
+
+
+
+    public bool LimitDrag
+    {
+        get => limitDrag;
+        set => limitDrag = value;
+    }
 
 
     public float FillAmount
@@ -85,6 +95,11 @@ public class GapImage : MonoBehaviour, IDragLimiter
 
     public void ApplyDragLimits(IDragPositionProvider provider, ref float minX, ref float maxX)
     {
+        if (!limitDrag)
+        {
+            return;
+        }
+
         // The background must never become narrower than the fill image
         float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
 
@@ -145,5 +160,5 @@ public class GapImage : MonoBehaviour, IDragLimiter
         float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
         fillAmount = fillImageSizeX / backgroundImageSizeX;
         // Debug.Log($"New fill amount for image {gameObject.name}: {fillAmount}.");
-    }   
+    }
 }

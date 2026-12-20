@@ -7,37 +7,22 @@ public class GapImageHandler : MonoBehaviour
     [SerializeField] private Transform parentGapImages;
     [SerializeField] private Color[] imageColors;
 
-    [SerializeField] private bool limitDrag = true;
+   
 
 
     private BasePositionProvider[] basePositionProviders;
 
 
-    public static bool LimitDrag { get; private set; }
-    public static void SetLimitDrag(bool enableLimitDrag)
-    {
-        LimitDrag = enableLimitDrag;
-    }
 
 
     private void Awake()
     {
-        SetLimitDrag(limitDrag);
-
         basePositionProviders = parentUiObject.GetComponentsInChildren<BasePositionProvider>();
 
         Debug.Log($"Found {basePositionProviders.Length} BasePositionProviders.");
 
         CreateGapImages();
     }
-
-
-#if UNITY_EDITOR
-    private void Update()
-    {
-        SetLimitDrag(limitDrag);
-    }
-#endif
 
 
     private void CreateGapImages()
