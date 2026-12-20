@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, IDragEventSender
+public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, IDragEventSender, IDragLimitable
 {
     [SerializeField] private RectTransform allPositionsProvidersParent;
 
@@ -11,8 +11,24 @@ public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, 
     private Vector2 pointerOffset;
 
     private List<IDragPositionProvider> dragPositionProviders = new();
+    private List<IDragLimiter> dragLimiters = new();
 
     public event EventHandler onPositionChanged;
+
+
+    public void AddDragLimiter(IDragLimiter dragLimiter)
+    {
+        if (!dragLimiters.Contains(dragLimiter))
+        {
+            dragLimiters.Add(dragLimiter);
+        }
+    }
+
+
+    public void RemoveDragLimiter(IDragLimiter dragLimiter)
+    {
+        dragLimiters.Remove(dragLimiter);
+    }
 
 
     private void Awake()
@@ -38,7 +54,7 @@ public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, 
                     dragPositionProviders.Add(allDragPositionProviders[i]);
                 }
             }
-            Debug.Log($"Found {dragPositionProviders.Count} other IDragPositionProviders.");
+            Debug.Log($"Found {dragPositionProviders.Count} other {typeof(IDragPositionProvider)}.");
         }
     }
 
@@ -78,6 +94,12 @@ public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, 
                 {
                     minX = Mathf.Max(minX, otherPosX + minDistance);
                 }
+            }
+
+            // Extra limits, e.g. adjacent gap images that can't shrink below their fill size
+            for (int i = 0; i < dragLimiters.Count; i++)
+            {
+                dragLimiters[i].ApplyDragLimits(this, ref minX, ref maxX);
             }
 
             newPosX = Mathf.Clamp(newPosX, minX, maxX);

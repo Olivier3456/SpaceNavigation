@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 2850799968362787293}
   - component: {fileID: 4211865859907631571}
   - component: {fileID: 202413096966352830}
-  - component: {fileID: 47305623292710097}
   m_Layer: 5
   m_Name: Fill Image
   m_TagString: Untagged
@@ -76,21 +75,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 12
---- !u!114 &47305623292710097
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2001233014086655134}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e84e57a75048274fa9ba91d273a0629, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GapImage
-  rectTransform: {fileID: 2850799968362787293}
-  backgroundImage: {fileID: 0}
-  fillImage: {fileID: 0}
 --- !u!1 &3330514544082055268
 GameObject:
   m_ObjectHideFlags: 0
@@ -180,6 +164,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e84e57a75048274fa9ba91d273a0629, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GapImage
-  rectTransform: {fileID: 7075355820163929271}
   backgroundImage: {fileID: 573816086988250709}
   fillImage: {fileID: 202413096966352830}
+  fillAmount: 0.5

@@ -2,13 +2,12 @@ using UnityEngine;
 using System;
 using UnityEngine.UI;
 
-public class GapImage : MonoBehaviour
+public class GapImage : MonoBehaviour, IDragLimiter
 {
     // [SerializeField] private RectTransform rectTransform;
     [SerializeField] private Image backgroundImage;
     [SerializeField] private Image fillImage;
     [SerializeField, Range(0f, 1f)] private float fillAmount = 0.5f;
-
 
 
     private IDragPositionProvider dragPositionProviderLeft;
@@ -42,10 +41,63 @@ public class GapImage : MonoBehaviour
             dragEventSenderRight.onPositionChanged += OnDrag;
         }
 
+        if (dragPositionProviderLeft is IDragLimitable dragLimitableLeft)
+        {
+            dragLimitableLeft.AddDragLimiter(this);
+        }
+        if (dragPositionProviderRight is IDragLimitable dragLimitableRight)
+        {
+            dragLimitableRight.AddDragLimiter(this);
+        }
+
         fillImage.color = color;
 
         SetBackgroundImagePositionAndSize();
         InitFillImagePositionAndSize();
+    }
+
+
+    private void OnDestroy()
+    {
+        Unregister(dragPositionProviderLeft);
+        Unregister(dragPositionProviderRight);
+    }
+
+
+    private void Unregister(IDragPositionProvider dragPositionProvider)
+    {
+        // The provider may already have been destroyed (Unity null)
+        if (dragPositionProvider is UnityEngine.Object unityObject && unityObject == null)
+        {
+            return;
+        }
+
+        if (dragPositionProvider is IDragEventSender dragEventSender)
+        {
+            dragEventSender.onPositionChanged -= OnDrag;
+        }
+        if (dragPositionProvider is IDragLimitable dragLimitable)
+        {
+            dragLimitable.RemoveDragLimiter(this);
+        }
+    }
+
+
+    public void ApplyDragLimits(IDragPositionProvider provider, ref float minX, ref float maxX)
+    {
+        // The background must never become narrower than the fill image
+        float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
+
+        if (provider == dragPositionProviderLeft)
+        {
+            float rightBound = dragPositionProviderRight.XPosition - (dragPositionProviderRight.XSize * 0.5f);
+            maxX = Mathf.Min(maxX, rightBound - fillImageSizeX - (dragPositionProviderLeft.XSize * 0.5f));
+        }
+        else if (provider == dragPositionProviderRight)
+        {
+            float leftBound = dragPositionProviderLeft.XPosition + (dragPositionProviderLeft.XSize * 0.5f);
+            minX = Mathf.Max(minX, leftBound + fillImageSizeX + (dragPositionProviderRight.XSize * 0.5f));
+        }
     }
 
 
@@ -92,6 +144,6 @@ public class GapImage : MonoBehaviour
         float backgroundImageSizeX = backgroundImage.rectTransform.sizeDelta.x;
         float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
         fillAmount = fillImageSizeX / backgroundImageSizeX;
-        Debug.Log($"New fill amount for image {gameObject.name}: {fillAmount}.");
-    }
+        // Debug.Log($"New fill amount for image {gameObject.name}: {fillAmount}.");
+    }   
 }

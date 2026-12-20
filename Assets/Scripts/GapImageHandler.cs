@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class GapImageHandler : MonoBehaviour
 {
@@ -9,13 +8,10 @@ public class GapImageHandler : MonoBehaviour
     [SerializeField] private Transform parentGapImages;
     [SerializeField] private Color[] imageColors;
 
-
-    List<RectTransform> instantiatedRectTransforms = new();
-
     private BasePositionProvider[] basePositionProviders;
 
 
-    private void Start()
+    private void Awake()
     {
         basePositionProviders = parentUiObject.GetComponentsInChildren<BasePositionProvider>();
 
@@ -32,6 +28,7 @@ public class GapImageHandler : MonoBehaviour
             return;
         }
 
+        int instantiatedCount = 0;
         for (int i = 0; i < basePositionProviders.Length - 1; i++)
         {
             RectTransform instantiatedRectTransform = Instantiate(gapImagePrefab, parentGapImages);
@@ -39,8 +36,10 @@ public class GapImageHandler : MonoBehaviour
 
             GapImage gapImage = instantiatedRectTransform.GetComponent<GapImage>();
             gapImage.Init(basePositionProviders[i], basePositionProviders[i + 1], imageColors[i]);
+
+            instantiatedCount++;
         }
 
-        Debug.Log($"Instantiated {instantiatedRectTransforms.Count} gap images.");
+        Debug.Log($"Instantiated {instantiatedCount} gap images.");
     }
 }
