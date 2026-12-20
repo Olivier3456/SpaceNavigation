@@ -59,10 +59,12 @@ public class GapImage : MonoBehaviour
 
     private void SetBackgroundImagePositionAndSize()
     {
-        float middlePoint = (dragPositionProviderRight.XPosition + dragPositionProviderLeft.XPosition) * 0.5f;
+        float leftBound = dragPositionProviderLeft.XPosition + (dragPositionProviderLeft.XSize * 0.5f);
+        float rightBound = dragPositionProviderRight.XPosition - (dragPositionProviderRight.XSize * 0.5f);
+        float middlePoint = (leftBound + rightBound) * 0.5f;
         backgroundImage.rectTransform.localPosition = new Vector3(middlePoint, dragPositionProviderLeft.YPosition, 0f);
 
-        float distance = Mathf.Abs(dragPositionProviderRight.XPosition - dragPositionProviderLeft.XPosition);
+        float distance = Mathf.Abs(leftBound - rightBound);
         backgroundImage.rectTransform.sizeDelta = new Vector2(distance, backgroundImage.rectTransform.sizeDelta.y);
     }
 
@@ -90,6 +92,6 @@ public class GapImage : MonoBehaviour
         float backgroundImageSizeX = backgroundImage.rectTransform.sizeDelta.x;
         float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
         fillAmount = fillImageSizeX / backgroundImageSizeX;
-        Debug.Log($"New fill amout for image {gameObject.name}: {fillAmount}.");
+        Debug.Log($"New fill amount for image {gameObject.name}: {fillAmount}.");
     }
 }
