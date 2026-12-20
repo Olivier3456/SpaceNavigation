@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, IDragEventSender, IDragLimitable
 {
-    [SerializeField] private RectTransform allPositionsProvidersParent;
+    private RectTransform allPositionsProvidersParent;
 
     private RectTransform parentRect;
     private Vector2 pointerOffset;
@@ -14,6 +14,13 @@ public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, 
     private List<IDragLimiter> dragLimiters = new();
 
     public event EventHandler onPositionChanged;
+
+
+    public void Init(RectTransform allPositionsProvidersParent)
+    {
+        this.allPositionsProvidersParent = allPositionsProvidersParent;
+        parentRect = rectTransform.parent as RectTransform;
+    }
 
 
     public void AddDragLimiter(IDragLimiter dragLimiter)
@@ -28,12 +35,6 @@ public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, 
     public void RemoveDragLimiter(IDragLimiter dragLimiter)
     {
         dragLimiters.Remove(dragLimiter);
-    }
-
-
-    private void Awake()
-    {
-        parentRect = rectTransform.parent as RectTransform;
     }
 
 

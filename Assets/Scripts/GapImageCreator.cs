@@ -1,29 +1,38 @@
+using System;
 using UnityEngine;
 
-public class GapImageHandler : MonoBehaviour
+public class GapImageCreator : MonoBehaviour
 {
     [SerializeField] private RectTransform gapImagePrefab;
     [SerializeField] private Transform parentUiObject;
     [SerializeField] private Transform parentGapImages;
     [SerializeField] private Color[] imageColors;
-
-   
-
+    [SerializeField] private DraggableCreator draggableCreator;
 
     private BasePositionProvider[] basePositionProviders;
 
 
-
-
     private void Awake()
     {
+        draggableCreator.onDraggablesCreated += OnDraggablesCreated;
+
+        // basePositionProviders = parentUiObject.GetComponentsInChildren<BasePositionProvider>();
+
+        // Debug.Log($"Found {basePositionProviders.Length} BasePositionProviders.");
+
+        // CreateGapImages();
+    }
+
+    private void OnDraggablesCreated(object sender, EventArgs e)
+    {
+        draggableCreator.onDraggablesCreated -= OnDraggablesCreated;
+
         basePositionProviders = parentUiObject.GetComponentsInChildren<BasePositionProvider>();
 
         Debug.Log($"Found {basePositionProviders.Length} BasePositionProviders.");
 
         CreateGapImages();
     }
-
 
     private void CreateGapImages()
     {
