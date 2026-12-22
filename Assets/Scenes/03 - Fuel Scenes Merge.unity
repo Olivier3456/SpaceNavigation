@@ -1170,13 +1170,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd1d6768d7eb5e140a4a8176d6bde6cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FuelManager
-  fuelQuantities:
+  fuelTanks:
   - fuelTypeSO: {fileID: 11400000, guid: 8973aa5a2ece5784a9a922c907e8d8be, type: 2}
     quantity: 0.1
+    isLocked: 1
   - fuelTypeSO: {fileID: 11400000, guid: e06e475aa8aba454ea93a2053491aca4, type: 2}
     quantity: 0.1
+    isLocked: 1
   - fuelTypeSO: {fileID: 11400000, guid: 13bfeb44243db7742beeb618647f263b, type: 2}
-    quantity: 0.15
+    quantity: 0.1
+    isLocked: 1
 --- !u!4 &1663622582
 Transform:
   m_ObjectHideFlags: 0

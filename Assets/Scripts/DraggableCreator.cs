@@ -18,7 +18,7 @@ public class DraggableCreator : MonoBehaviour
     {
         int instantiatedGrabbablesCount = 0;
         
-        int draggablesCount = fuelManager.FuelQuantities.Length - 1;
+        int draggablesCount = fuelManager.FuelTanks.Length - 1;
 
         for (int i = 0; i < draggablesCount; i++)
         {

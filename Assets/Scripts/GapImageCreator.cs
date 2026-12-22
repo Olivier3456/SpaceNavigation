@@ -54,7 +54,7 @@ public class GapImageCreator : MonoBehaviour
                           basePositionProviders[i + 1],
                           totalFieldX,
                           fuelManager,
-                          fuelManager.FuelQuantities[i]);
+                          fuelManager.FuelTanks[i]);
 
             instantiatedCount++;
         }

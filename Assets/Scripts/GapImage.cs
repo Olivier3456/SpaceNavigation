@@ -13,7 +13,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
     private IDragPositionProvider dragPositionProviderRight;
 
     private FuelManager fuelManager;
-    private FuelQuantity fuelQuantity;
+    private FuelTank fuelQuantity;
 
 
     private float totalFieldX;
@@ -51,7 +51,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
                      IDragPositionProvider dragPositionProviderRight,
                      float totalFieldX,
                      FuelManager fuelManager,
-                     FuelQuantity fuelQuantity)
+                     FuelTank fuelQuantity)
     {
         this.dragPositionProviderLeft = dragPositionProviderLeft;
         this.dragPositionProviderRight = dragPositionProviderRight;
@@ -97,7 +97,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
     }
 
 
-    private void OnFuelLevelChanged(object sender, FuelQuantity arg)
+    private void OnFuelLevelChanged(object sender, FuelTank arg)
     {
         UpdateFillImagePositionAndSize();
     }
