@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26dc6cf7d8fa9d3408613c42dd31a552, type: 3}
   m_Name: White
   m_EditorClassIdentifier: Assembly-CSharp::FuelTypeSO
-  fuelType:
+  value:
     type: 0
     color: {r: 1, g: 1, b: 1, a: 1}

@@ -4,7 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Fuel Type SO", menuName = "Scriptable Objects/Fuel Type")]
 public class FuelTypeSO : ScriptableObject
 {
-    public FuelType fuelType;
+    public FuelType value;
 }
 
 

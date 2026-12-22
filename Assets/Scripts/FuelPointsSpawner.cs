@@ -67,7 +67,7 @@ public class FuelPointsSpawner : MonoBehaviour
         Debug.Log($"Spawned {spawnCount} fuel points.");
         for (int i = 0; i < arraysLength; i++)
         {
-            Debug.Log($"Instantiated {fuelPointsData[i].instantiatedCount} instances of type {fuelPointsData[i].fuelTypeSO.fuelType.type}.");
+            Debug.Log($"Instantiated {fuelPointsData[i].instantiatedCount} instances of type {fuelPointsData[i].fuelTypeSO.value.type}.");
         }
     }
 }

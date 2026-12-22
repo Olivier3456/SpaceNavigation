@@ -1170,13 +1170,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FuelManager
   fuelQuantities:
   - fuelTypeSO: {fileID: 11400000, guid: 8973aa5a2ece5784a9a922c907e8d8be, type: 2}
-    quantity: 1
+    quantity: 0.15
   - fuelTypeSO: {fileID: 11400000, guid: e06e475aa8aba454ea93a2053491aca4, type: 2}
-    quantity: 1
+    quantity: 0.15
   - fuelTypeSO: {fileID: 11400000, guid: 13bfeb44243db7742beeb618647f263b, type: 2}
-    quantity: 1
-  - fuelTypeSO: {fileID: 11400000, guid: 7070dd2b8702eac45ae3ca09ab9f2c0c, type: 2}
-    quantity: 1
+    quantity: 0.15
 --- !u!4 &1663622582
 Transform:
   m_ObjectHideFlags: 0

@@ -7,7 +7,7 @@ public struct FuelQuantity
 {
     public FuelTypeSO fuelTypeSO;
 
-    [SerializeField] private float quantity;
+    [SerializeField, Range(0f, 1f)] private float quantity;
     public float Quantity
     {
         get => quantity;

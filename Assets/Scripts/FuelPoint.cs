@@ -17,6 +17,6 @@ public class FuelPoint : MonoBehaviour
         Radius = radius;
 
         image.rectTransform.sizeDelta = new(Radius, Radius);
-        image.color = FuelPointType.fuelTypeSO.fuelType.color;
+        image.color = FuelPointType.fuelTypeSO.value.color;
     }
 }
