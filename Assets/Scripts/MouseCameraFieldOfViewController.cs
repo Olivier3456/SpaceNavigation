@@ -7,16 +7,15 @@ public class MouseCameraFieldOfViewController : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private InputActionReference mouseScrollInputAction;
 
-    private float fovChangeIncrement = 2.5f;
-    private float minCameraFOV = 40f; // Was 60 before, but the client wanted more zoom.
-    private float maxCameraFOV = 80f;
+    [SerializeField] private float fovChangeSpeed = 1f;
+    [SerializeField] private float minCameraFOV = 40f;
+    [SerializeField] private float maxCameraFOV = 80f;
 
 
     void OnEnable()
     {
         mouseScrollInputAction.action.performed += OnMouseScrollActionPerformed;
         mouseScrollInputAction.action.Enable();
-
     }
 
 
@@ -24,7 +23,6 @@ public class MouseCameraFieldOfViewController : MonoBehaviour
     {
         mouseScrollInputAction.action.performed -= OnMouseScrollActionPerformed;
         mouseScrollInputAction.action.Disable();
-
     }
 
 
@@ -33,7 +31,7 @@ public class MouseCameraFieldOfViewController : MonoBehaviour
         Vector2 scrollValue = context.ReadValue<Vector2>();
         // Debug.Log($"Scroll Value: {scrollValue}");
 
-        float newFov = cam.fieldOfView - (scrollValue.y * fovChangeIncrement);
+        float newFov = cam.fieldOfView - (scrollValue.y * fovChangeSpeed * cam.fieldOfView);
         float clampedNewFov = Mathf.Clamp(newFov, minCameraFOV, maxCameraFOV);
         cam.fieldOfView = clampedNewFov;
     }
