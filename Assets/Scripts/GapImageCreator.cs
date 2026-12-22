@@ -7,7 +7,8 @@ public class GapImageCreator : MonoBehaviour
     [SerializeField] private Transform parentUiObject;
     [SerializeField] private Transform parentGapImages;
     // [SerializeField] private Color[] imageColors;
-    [SerializeField] private FuelTypeSO[] fuelTypeSOs;
+    // [SerializeField] private FuelTypeSO[] fuelTypeSOs;
+    [SerializeField] private FuelManager fuelManager;
     [SerializeField] private DraggableCreator draggableCreator;
 
     private BasePositionProvider[] basePositionProviders;
@@ -43,7 +44,7 @@ public class GapImageCreator : MonoBehaviour
             instantiatedRectTransform.gameObject.name = $"Gap Image {i + 1}";
 
             GapImage gapImage = instantiatedRectTransform.GetComponent<GapImage>();
-            gapImage.Init(basePositionProviders[i], basePositionProviders[i + 1], fuelTypeSOs[i].fuelType);
+            gapImage.Init(basePositionProviders[i], basePositionProviders[i + 1], fuelManager.FuelQuantities[i]);
 
             instantiatedCount++;
         }

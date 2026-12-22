@@ -153,10 +153,7 @@ MonoBehaviour:
   allPositionsProvidersParent: {fileID: 238677910}
   positionProviderLeft: {fileID: 1361635958}
   positionProviderRight: {fileID: 997251791}
-  draggablesNormalizedPosition:
-  - 0.25
-  - 0.5
-  - 0.75
+  fuelManager: {fileID: 2051723175}
 --- !u!4 &2722512
 Transform:
   m_ObjectHideFlags: 0
@@ -309,11 +306,7 @@ MonoBehaviour:
   gapImagePrefab: {fileID: 7075355820163929271, guid: 33e0c5e1dbab9da4f80aafde7f13b08c, type: 3}
   parentUiObject: {fileID: 238677910}
   parentGapImages: {fileID: 786149314}
-  fuelTypeSOs:
-  - {fileID: 11400000, guid: 8973aa5a2ece5784a9a922c907e8d8be, type: 2}
-  - {fileID: 11400000, guid: e06e475aa8aba454ea93a2053491aca4, type: 2}
-  - {fileID: 11400000, guid: 13bfeb44243db7742beeb618647f263b, type: 2}
-  - {fileID: 11400000, guid: 7070dd2b8702eac45ae3ca09ab9f2c0c, type: 2}
+  fuelManager: {fileID: 2051723175}
   draggableCreator: {fileID: 2722511}
 --- !u!4 &251503847
 Transform:
@@ -921,6 +914,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2051723174
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2051723176}
+  - component: {fileID: 2051723175}
+  m_Layer: 0
+  m_Name: Fuel Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2051723175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051723174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd1d6768d7eb5e140a4a8176d6bde6cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FuelManager
+  fuelQuantities:
+  - fuelTypeSO: {fileID: 11400000, guid: 8973aa5a2ece5784a9a922c907e8d8be, type: 2}
+    quantity: 1
+  - fuelTypeSO: {fileID: 11400000, guid: e06e475aa8aba454ea93a2053491aca4, type: 2}
+    quantity: 1
+  - fuelTypeSO: {fileID: 11400000, guid: 13bfeb44243db7742beeb618647f263b, type: 2}
+    quantity: 1
+--- !u!4 &2051723176
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051723174}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -931,3 +975,4 @@ SceneRoots:
   - {fileID: 238677910}
   - {fileID: 251503847}
   - {fileID: 2722512}
+  - {fileID: 2051723176}

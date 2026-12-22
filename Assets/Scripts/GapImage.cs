@@ -14,8 +14,8 @@ public class GapImage : MonoBehaviour, IDragLimiter
     private IDragPositionProvider dragPositionProviderLeft;
     private IDragPositionProvider dragPositionProviderRight;
 
-    private FuelType fuelType;
-
+    // private FuelType fuelType;
+    private FuelQuantity fuelQuantity;
 
     public bool LimitDrag
     {
@@ -37,12 +37,13 @@ public class GapImage : MonoBehaviour, IDragLimiter
 
     public void Init(IDragPositionProvider dragPositionProviderLeft,
                      IDragPositionProvider dragPositionProviderRight,
-                     FuelType fuelType)
+                     //  FuelType fuelType)
+                     FuelQuantity fuelQuantity)
     {
         this.dragPositionProviderLeft = dragPositionProviderLeft;
         this.dragPositionProviderRight = dragPositionProviderRight;
 
-        this.fuelType = fuelType;
+        this.fuelQuantity = fuelQuantity;
 
         if (dragPositionProviderLeft is IDragEventSender dragEventSenderLeft)
         {
@@ -62,7 +63,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
             dragLimitableRight.AddDragLimiter(this);
         }
 
-        fillImage.color = fuelType.color;
+        fillImage.color = fuelQuantity.fuelTypeSO.fuelType.color;
 
         SetBackgroundImagePositionAndSize();
         InitFillImagePositionAndSize();

@@ -8,10 +8,10 @@ public class FuelPoint : MonoBehaviour
     public float Radius { get; private set; }
 
 
-    public FuelPointType FuelPointType { get; private set; }
+    public FuelPointData FuelPointType { get; private set; }
 
 
-    public void Init(FuelPointType fuelPointType, float radius)
+    public void Init(FuelPointData fuelPointType, float radius)
     {
         FuelPointType = fuelPointType;
         Radius = radius;

@@ -694,7 +694,7 @@ MonoBehaviour:
   spawnRadius: 50
   spawnCount: 1000
   spawnParent: {fileID: 1074625277}
-  fuelPointTypes:
+  fuelPointsData:
   - spawnWeight: 1
     fuelTypeSO: {fileID: 11400000, guid: 8973aa5a2ece5784a9a922c907e8d8be, type: 2}
     instantiatedCount: 0
