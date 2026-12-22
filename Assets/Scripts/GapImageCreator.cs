@@ -8,6 +8,8 @@ public class GapImageCreator : MonoBehaviour
     [SerializeField] private Transform parentGapImages;
     [SerializeField] private FuelManager fuelManager;
     [SerializeField] private DraggableCreator draggableCreator;
+    [SerializeField] private BasePositionProvider positionProviderLeft;
+    [SerializeField] private BasePositionProvider positionProviderRight;
 
     private BasePositionProvider[] basePositionProviders;
 
@@ -35,6 +37,10 @@ public class GapImageCreator : MonoBehaviour
             return;
         }
 
+        float totalFieldX = Mathf.Abs(positionProviderLeft.XPosition + (positionProviderLeft.XSize * 0.5f) -
+                                      (positionProviderRight.XPosition - (positionProviderRight.XSize * 0.5f)));
+        Debug.Log("Total field X: " + totalFieldX);
+
         int instantiatedCount = 0;
         for (int i = 0; i < basePositionProviders.Length - 1; i++)
         {
@@ -42,7 +48,13 @@ public class GapImageCreator : MonoBehaviour
             instantiatedRectTransform.gameObject.name = $"Gap Image {i + 1}";
 
             GapImage gapImage = instantiatedRectTransform.GetComponent<GapImage>();
-            gapImage.Init(basePositionProviders[i], basePositionProviders[i + 1], fuelManager, fuelManager.FuelQuantities[i]);
+
+
+            gapImage.Init(basePositionProviders[i],
+                          basePositionProviders[i + 1],
+                          totalFieldX,
+                          fuelManager,
+                          fuelManager.FuelQuantities[i]);
 
             instantiatedCount++;
         }

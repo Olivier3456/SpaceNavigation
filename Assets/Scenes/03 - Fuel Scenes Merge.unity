@@ -417,6 +417,8 @@ MonoBehaviour:
   parentGapImages: {fileID: 682467063}
   fuelManager: {fileID: 1663622581}
   draggableCreator: {fileID: 1957880794}
+  positionProviderLeft: {fileID: 549442294}
+  positionProviderRight: {fileID: 1387983005}
 --- !u!4 &279933095
 Transform:
   m_ObjectHideFlags: 0
@@ -1134,8 +1136,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 279933095}
   - {fileID: 1957880795}
+  - {fileID: 279933095}
   - {fileID: 1314466786}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1170,9 +1172,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FuelManager
   fuelQuantities:
   - fuelTypeSO: {fileID: 11400000, guid: 8973aa5a2ece5784a9a922c907e8d8be, type: 2}
-    quantity: 0.15
+    quantity: 0.1
   - fuelTypeSO: {fileID: 11400000, guid: e06e475aa8aba454ea93a2053491aca4, type: 2}
-    quantity: 0.15
+    quantity: 0.1
   - fuelTypeSO: {fileID: 11400000, guid: 13bfeb44243db7742beeb618647f263b, type: 2}
     quantity: 0.15
 --- !u!4 &1663622582

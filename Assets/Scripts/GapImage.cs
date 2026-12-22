@@ -4,7 +4,6 @@ using UnityEngine.UI;
 
 public class GapImage : MonoBehaviour, IDragLimiter
 {
-    // [SerializeField] private RectTransform rectTransform;
     [SerializeField] private Image backgroundImage;
     [SerializeField] private Image fillImage;
     [SerializeField, Range(0f, 1f)] private float fillAmount = 0.5f;
@@ -14,10 +13,11 @@ public class GapImage : MonoBehaviour, IDragLimiter
     private IDragPositionProvider dragPositionProviderLeft;
     private IDragPositionProvider dragPositionProviderRight;
 
-    // private FuelType fuelType;
     private FuelManager fuelManager;
     private FuelQuantity fuelQuantity;
 
+
+    private float totalFieldX;
 
 
     public bool LimitDrag
@@ -40,6 +40,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
 
     public void Init(IDragPositionProvider dragPositionProviderLeft,
                      IDragPositionProvider dragPositionProviderRight,
+                     float totalFieldX,
                      FuelManager fuelManager,
                      FuelQuantity fuelQuantity)
     {
@@ -48,6 +49,8 @@ public class GapImage : MonoBehaviour, IDragLimiter
 
         this.fuelManager = fuelManager;
         this.fuelQuantity = fuelQuantity;
+
+        this.totalFieldX = totalFieldX;
 
         if (dragPositionProviderLeft is IDragEventSender dragEventSenderLeft)
         {
@@ -137,7 +140,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
     {
         SetBackgroundImagePositionAndSize();
         UpdateFillImagePositionAndSize();
-        UpdateFillAmountAfterDrag();
+        UpdateFillAmount();
     }
 
 
@@ -155,7 +158,11 @@ public class GapImage : MonoBehaviour, IDragLimiter
 
     private void InitFillImagePositionAndSize()
     {
-        fillImage.rectTransform.sizeDelta = new Vector2(backgroundImage.rectTransform.sizeDelta.x * fillAmount, backgroundImage.rectTransform.sizeDelta.y);
+        // fillImage.rectTransform.sizeDelta = new Vector2(backgroundImage.rectTransform.sizeDelta.x * fillAmount, backgroundImage.rectTransform.sizeDelta.y);
+        float imageSizeX = fuelQuantity.Quantity * totalFieldX;
+        Debug.Log("Image size X: " + imageSizeX);
+        fillImage.rectTransform.sizeDelta = new Vector2(imageSizeX, backgroundImage.rectTransform.sizeDelta.y);
+        UpdateFillAmount();
     }
 
 
@@ -171,7 +178,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
     }
 
 
-    private void UpdateFillAmountAfterDrag()
+    private void UpdateFillAmount()
     {
         float backgroundImageSizeX = backgroundImage.rectTransform.sizeDelta.x;
         float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
