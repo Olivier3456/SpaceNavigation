@@ -9,7 +9,6 @@ public class DraggableCreator : MonoBehaviour
     [SerializeField] private BasePositionProvider positionProviderLeft;
     [SerializeField] private BasePositionProvider positionProviderRight;
     [SerializeField] private FuelManager fuelManager;
-    // [SerializeField, Range(0, 1f)] private float[] draggablesNormalizedPosition;
 
 
     public event EventHandler onDraggablesCreated;
@@ -18,8 +17,7 @@ public class DraggableCreator : MonoBehaviour
     private void Start()
     {
         int instantiatedGrabbablesCount = 0;
-        // for (int i = 0; i < draggablesNormalizedPosition.Length; i++)
-
+        
         int draggablesCount = fuelManager.FuelQuantities.Length - 1;
 
         for (int i = 0; i < draggablesCount; i++)

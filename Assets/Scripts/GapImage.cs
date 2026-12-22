@@ -6,7 +6,6 @@ public class GapImage : MonoBehaviour, IDragLimiter
 {
     [SerializeField] private Image backgroundImage;
     [SerializeField] private Image fillImage;
-    // [SerializeField, Range(0f, 1f)] private float fillAmount = 0.5f;
 
     [SerializeField] private bool limitDrag = true;
 
@@ -20,22 +19,32 @@ public class GapImage : MonoBehaviour, IDragLimiter
     private float totalFieldX;
 
 
+    public float FillAmountNormalized
+    {
+        get
+        {
+            float backgroundImageSizeX = backgroundImage.rectTransform.sizeDelta.x;
+            float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
+            float threshold = 0.00001f;
+
+            if (backgroundImageSizeX <= threshold)
+            {
+                return 0f;
+            }
+            if (fillImageSizeX <= threshold)
+            {
+                return 1f;
+            }
+            return backgroundImageSizeX / fillImageSizeX;
+        }
+    }
+
+
     public bool LimitDrag
     {
         get => limitDrag;
         set => limitDrag = value;
     }
-
-
-    // public float FillAmount
-    // {
-    //     get => fillAmount;
-    //     set
-    //     {
-    //         fillAmount = value;
-    //         InitFillImagePositionAndSize();
-    //     }
-    // }
 
 
     public void Init(IDragPositionProvider dragPositionProviderLeft,
@@ -75,7 +84,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
         SetBackgroundImagePositionAndSize();
         InitFillImagePositionAndSize();
 
-        fuelQuantity.onFuelLevelChanged += OnFuelLevelChanged;
+        fuelQuantity.onFuelQuantityChanged += OnFuelLevelChanged;
     }
 
 
@@ -84,7 +93,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
         Unregister(dragPositionProviderLeft);
         Unregister(dragPositionProviderRight);
 
-        fuelQuantity.onFuelLevelChanged -= OnFuelLevelChanged;
+        fuelQuantity.onFuelQuantityChanged -= OnFuelLevelChanged;
     }
 
 
@@ -140,7 +149,6 @@ public class GapImage : MonoBehaviour, IDragLimiter
     {
         SetBackgroundImagePositionAndSize();
         UpdateFillImagePositionAndSize();
-        // UpdateFillAmount();
     }
 
 
@@ -158,9 +166,6 @@ public class GapImage : MonoBehaviour, IDragLimiter
 
     private void InitFillImagePositionAndSize()
     {
-        // fillImage.rectTransform.sizeDelta = new Vector2(backgroundImage.rectTransform.sizeDelta.x * fillAmount, backgroundImage.rectTransform.sizeDelta.y);
-        // UpdateFillAmount();
-
         float imageSizeX = fuelQuantity.Quantity * totalFieldX;
         Debug.Log("Image size X: " + imageSizeX);
         fillImage.rectTransform.sizeDelta = new Vector2(imageSizeX, backgroundImage.rectTransform.sizeDelta.y);
@@ -177,13 +182,4 @@ public class GapImage : MonoBehaviour, IDragLimiter
             fillImage.rectTransform.sizeDelta = new(fillImageSizeX, fillImage.rectTransform.sizeDelta.y);
         }
     }
-
-
-    // private void UpdateFillAmount()
-    // {
-    //     float backgroundImageSizeX = backgroundImage.rectTransform.sizeDelta.x;
-    //     float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
-    //     fillAmount = fillImageSizeX / backgroundImageSizeX;
-    //     // Debug.Log($"New fill amount for image {gameObject.name}: {fillAmount}.");
-    // }
 }
