@@ -16,7 +16,6 @@ public class GapImage : MonoBehaviour, IDragLimiter
     private IDragPositionProvider dragPositionProviderRight;
 
 
-
     public bool LimitDrag
     {
         get => limitDrag;

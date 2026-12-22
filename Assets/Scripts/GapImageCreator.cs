@@ -15,12 +15,6 @@ public class GapImageCreator : MonoBehaviour
     private void Awake()
     {
         draggableCreator.onDraggablesCreated += OnDraggablesCreated;
-
-        // basePositionProviders = parentUiObject.GetComponentsInChildren<BasePositionProvider>();
-
-        // Debug.Log($"Found {basePositionProviders.Length} BasePositionProviders.");
-
-        // CreateGapImages();
     }
 
     private void OnDraggablesCreated(object sender, EventArgs e)

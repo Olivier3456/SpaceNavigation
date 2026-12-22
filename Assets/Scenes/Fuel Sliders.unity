@@ -207,7 +207,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 55
 --- !u!114 &238677908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -665,7 +665,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -335}
   m_SizeDelta: {x: 100, y: 46.3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &997251789
@@ -728,7 +728,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1226628290}
-  - component: {fileID: 1226628291}
   m_Layer: 5
   m_Name: Draggables
   m_TagString: Untagged
@@ -755,24 +754,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1226628291
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1226628289}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a1d1eb15670ced64e8f0e82eaef3db1a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DraggableCreator
-  draggablePrefab: {fileID: 2918990731957069810, guid: d34c42516107f4e4b98345c2508cca2b, type: 3}
-  graggablesParent: {fileID: 0}
-  allPositionsProvidersParent: {fileID: 0}
-  positionProviderLeft: {fileID: 0}
-  positionProviderRight: {fileID: 0}
-  draggablesNormalizedPosition: []
 --- !u!1 &1361635953
 GameObject:
   m_ObjectHideFlags: 0
@@ -808,7 +789,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -335}
   m_SizeDelta: {x: 100, y: 46.3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1361635956
