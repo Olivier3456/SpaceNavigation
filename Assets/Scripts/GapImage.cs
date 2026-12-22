@@ -6,7 +6,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
 {
     [SerializeField] private Image backgroundImage;
     [SerializeField] private Image fillImage;
-    [SerializeField, Range(0f, 1f)] private float fillAmount = 0.5f;
+    // [SerializeField, Range(0f, 1f)] private float fillAmount = 0.5f;
 
     [SerializeField] private bool limitDrag = true;
 
@@ -27,15 +27,15 @@ public class GapImage : MonoBehaviour, IDragLimiter
     }
 
 
-    public float FillAmount
-    {
-        get => fillAmount;
-        set
-        {
-            fillAmount = value;
-            InitFillImagePositionAndSize();
-        }
-    }
+    // public float FillAmount
+    // {
+    //     get => fillAmount;
+    //     set
+    //     {
+    //         fillAmount = value;
+    //         InitFillImagePositionAndSize();
+    //     }
+    // }
 
 
     public void Init(IDragPositionProvider dragPositionProviderLeft,
@@ -90,7 +90,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
 
     private void OnFuelLevelChanged(object sender, FuelQuantity arg)
     {
-
+        UpdateFillImagePositionAndSize();
     }
 
 
@@ -140,7 +140,7 @@ public class GapImage : MonoBehaviour, IDragLimiter
     {
         SetBackgroundImagePositionAndSize();
         UpdateFillImagePositionAndSize();
-        UpdateFillAmount();
+        // UpdateFillAmount();
     }
 
 
@@ -159,10 +159,11 @@ public class GapImage : MonoBehaviour, IDragLimiter
     private void InitFillImagePositionAndSize()
     {
         // fillImage.rectTransform.sizeDelta = new Vector2(backgroundImage.rectTransform.sizeDelta.x * fillAmount, backgroundImage.rectTransform.sizeDelta.y);
+        // UpdateFillAmount();
+
         float imageSizeX = fuelQuantity.Quantity * totalFieldX;
         Debug.Log("Image size X: " + imageSizeX);
         fillImage.rectTransform.sizeDelta = new Vector2(imageSizeX, backgroundImage.rectTransform.sizeDelta.y);
-        UpdateFillAmount();
     }
 
 
@@ -178,11 +179,11 @@ public class GapImage : MonoBehaviour, IDragLimiter
     }
 
 
-    private void UpdateFillAmount()
-    {
-        float backgroundImageSizeX = backgroundImage.rectTransform.sizeDelta.x;
-        float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
-        fillAmount = fillImageSizeX / backgroundImageSizeX;
-        // Debug.Log($"New fill amount for image {gameObject.name}: {fillAmount}.");
-    }
+    // private void UpdateFillAmount()
+    // {
+    //     float backgroundImageSizeX = backgroundImage.rectTransform.sizeDelta.x;
+    //     float fillImageSizeX = fillImage.rectTransform.sizeDelta.x;
+    //     fillAmount = fillImageSizeX / backgroundImageSizeX;
+    //     // Debug.Log($"New fill amount for image {gameObject.name}: {fillAmount}.");
+    // }
 }
