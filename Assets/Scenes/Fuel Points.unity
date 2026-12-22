@@ -288,7 +288,9 @@ Transform:
   m_LocalPosition: {x: 0, y: 10, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 924424284}
+  - {fileID: 773088231}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &474015487
@@ -502,12 +504,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 773088229}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0.70710677, y: 0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 474015486}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &924424282
 GameObject:
@@ -551,12 +553,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 924424282}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0.70710677, y: 0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 474015486}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1074625273
 GameObject:
@@ -693,17 +695,17 @@ MonoBehaviour:
   spawnCount: 1000
   spawnParent: {fileID: 1074625277}
   fuelPointTypes:
-  - type: 0
-    color: {r: 0, g: 0.11118245, b: 1, a: 1}
-    spawnWeight: 1
+  - spawnWeight: 1
+    fuelTypeSO: {fileID: 11400000, guid: 8973aa5a2ece5784a9a922c907e8d8be, type: 2}
     instantiatedCount: 0
-  - type: 1
-    color: {r: 1, g: 0, b: 0, a: 1}
-    spawnWeight: 1
+  - spawnWeight: 1
+    fuelTypeSO: {fileID: 11400000, guid: e06e475aa8aba454ea93a2053491aca4, type: 2}
     instantiatedCount: 0
-  - type: 2
-    color: {r: 1, g: 0.9769198, b: 0, a: 1}
-    spawnWeight: 1
+  - spawnWeight: 1
+    fuelTypeSO: {fileID: 11400000, guid: 13bfeb44243db7742beeb618647f263b, type: 2}
+    instantiatedCount: 0
+  - spawnWeight: 1
+    fuelTypeSO: {fileID: 11400000, guid: 7070dd2b8702eac45ae3ca09ab9f2c0c, type: 2}
     instantiatedCount: 0
 --- !u!4 &1121119927
 Transform:
@@ -729,5 +731,3 @@ SceneRoots:
   - {fileID: 1074625277}
   - {fileID: 52855933}
   - {fileID: 1121119927}
-  - {fileID: 924424284}
-  - {fileID: 773088231}

@@ -309,12 +309,11 @@ MonoBehaviour:
   gapImagePrefab: {fileID: 7075355820163929271, guid: 33e0c5e1dbab9da4f80aafde7f13b08c, type: 3}
   parentUiObject: {fileID: 238677910}
   parentGapImages: {fileID: 786149314}
-  imageColors:
-  - {r: 1, g: 0, b: 0, a: 1}
-  - {r: 0.05301428, g: 1, b: 0, a: 1}
-  - {r: 0, g: 0, b: 1, a: 1}
-  - {r: 1, g: 0, b: 0.939672, a: 1}
-  - {r: 0.9930656, g: 1, b: 0, a: 1}
+  fuelTypeSOs:
+  - {fileID: 11400000, guid: 8973aa5a2ece5784a9a922c907e8d8be, type: 2}
+  - {fileID: 11400000, guid: e06e475aa8aba454ea93a2053491aca4, type: 2}
+  - {fileID: 11400000, guid: 13bfeb44243db7742beeb618647f263b, type: 2}
+  - {fileID: 11400000, guid: 7070dd2b8702eac45ae3ca09ab9f2c0c, type: 2}
   draggableCreator: {fileID: 2722511}
 --- !u!4 &251503847
 Transform:

@@ -5,11 +5,9 @@ using UnityEngine;
 [Serializable]
 public struct FuelPointType
 {
-    public enum Type { Blue, Red, Yellow, Orange, White }
-    public Type type;
-    public Color color;
     [Range(0f, 1f)] public float spawnWeight;
 
+    public FuelTypeSO fuelTypeSO;
 
     // Debug
     [HideInInspector] public int instantiatedCount;
@@ -71,7 +69,7 @@ public class FuelPointsSpawner : MonoBehaviour
         Debug.Log($"Spawned {spawnCount} fuel points.");
         for (int i = 0; i < arraysLength; i++)
         {
-            Debug.Log($"Instantiated {fuelPointTypes[i].instantiatedCount} instances of type {fuelPointTypes[i].type}.");
+            Debug.Log($"Instantiated {fuelPointTypes[i].instantiatedCount} instances of type {fuelPointTypes[i].fuelTypeSO.fuelType.type}.");
         }
     }
 }
