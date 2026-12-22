@@ -1,20 +1,19 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 
 [Serializable]
 public struct FuelPointType
 {
-    [Range(0, 10)] public int type;
+    public enum Type { Blue, Red, Yellow, Orange, White }
+    public Type type;
     public Color color;
-    public int spawnWeight;
+    [Range(0f, 1f)] public float spawnWeight;
 
-    public FuelPointType(int type, Color color, int spawnWeight)
-    {
-        this.type = type;
-        this.color = color;
-        this.spawnWeight = spawnWeight;
-    }
+
+    // Debug
+    [HideInInspector] public int instantiatedCount;
 }
 
 
@@ -29,41 +28,51 @@ public class FuelPointsSpawner : MonoBehaviour
 
     void Awake()
     {
-        int totalWeight = 0;
-        for (int i = 0; i < fuelPointTypes.Length; i++)
-        {
-            totalWeight += fuelPointTypes[i].spawnWeight;
-        }
-        Debug.Log("Total weight: " + totalWeight);
+        int arraysLength = fuelPointTypes.Length;
 
+        Debug.Log($"There are {arraysLength} different fuel point types to instantiate.");
 
-        float[] spawnChances = new float[fuelPointTypes.Length];
-        spawnChances[0] = (float)fuelPointTypes[0].spawnWeight / (float)totalWeight;
-        if (spawnChances.Length > 1)
+        float[] cumulativeSpawnWeights = new float[arraysLength];
+
+        cumulativeSpawnWeights[0] = fuelPointTypes[0].spawnWeight;
+
+        if (arraysLength > 1)
         {
-            for (int i = 1; i < fuelPointTypes.Length; i++)
+            for (int i = 1; i < arraysLength; i++)
             {
-                spawnChances[i] = spawnChances[i - 1] + ((float)fuelPointTypes[i].spawnWeight / (float)totalWeight);
+                cumulativeSpawnWeights[i] = cumulativeSpawnWeights[i - 1] + fuelPointTypes[i].spawnWeight;
             }
         }
 
+        Debug.Log($"Cumulative spawn weights: {cumulativeSpawnWeights[^1]}.");
 
         for (int i = 0; i < spawnCount; i++)
         {
-            Vector3 spawnPosition = UnityEngine.Random.onUnitSphere;
-            FuelPoint instantiatedFuelPoint = Instantiate(fuelPointPrefab, spawnPosition, Quaternion.identity, spawnParent);
+            Vector3 spawnPosition = UnityEngine.Random.insideUnitSphere;
+            spawnPosition = new(spawnPosition.x, 0f, spawnPosition.z);
 
-            float randomSpawnNormalized = (float)UnityEngine.Random.Range(0f, 1f);
+            Quaternion localRotation = Quaternion.Euler(new Vector3(90f, 0f, 0f));
 
-            for (int j = 0; j < fuelPointTypes.Length; j++)
+            FuelPoint instantiatedFuelPoint = Instantiate(fuelPointPrefab, spawnPosition, localRotation, spawnParent);
+
+            float randomSpawnWeight = (float)UnityEngine.Random.Range(0f, (float)cumulativeSpawnWeights[^1]);
+
+            for (int j = 0; j < arraysLength; j++)
             {
-                if (randomSpawnNormalized <= spawnChances[i])
+                if (randomSpawnWeight <= cumulativeSpawnWeights[j])
                 {
-                    instantiatedFuelPoint.Init(fuelPointTypes[i], spawnRadius);
+                    float fuelPointRadius = 0.05f;
+                    instantiatedFuelPoint.Init(fuelPointTypes[j], fuelPointRadius);
+                    fuelPointTypes[j].instantiatedCount++;
+                    break;
                 }
             }
+        }
 
-
+        Debug.Log($"Spawned {spawnCount} fuel points.");
+        for (int i = 0; i < arraysLength; i++)
+        {
+            Debug.Log($"Instantiated {fuelPointTypes[i].instantiatedCount} instances of type {fuelPointTypes[i].type}.");
         }
     }
 }
