@@ -10,14 +10,38 @@ public class FuelTank
     [SerializeField] private bool isLocked;
     public bool IsLocked => isLocked;
 
-    public FuelTankSeparator separatorLeft;
-    public FuelTankSeparator separatorRight;
+    public FuelTankSeparator SeparatorLeft { get; private set; }
+    public FuelTankSeparator SeparatorRight { get; private set; }
 
-    public event EventHandler<FuelTank> onFuelAmountChanged;
-    public event EventHandler<FuelTank> onFuelMaxAmountChanged;
+
+    public event EventHandler<float> onFuelAmountChanged;
+    public event EventHandler<float> onFuelMaxAmountChanged;
+
+
+    public void SetSeparatorLeft(FuelTankSeparator separatorLeft)
+    {
+        SeparatorLeft = separatorLeft;
+        SeparatorLeft.onValueChanged += OnLeftSeparatorValueChanged;
+    }
+    public void SetSeparatorRight(FuelTankSeparator separatorRight)
+    {
+        SeparatorRight = separatorRight;
+        SeparatorRight.onValueChanged += OnRightSeparatorValueChanged;
+    }
+
+
+    private void OnLeftSeparatorValueChanged(object sender, float e)
+    {
+        onFuelMaxAmountChanged?.Invoke(this, MaxAmount);
+    }
+    private void OnRightSeparatorValueChanged(object sender, float e)
+    {
+        onFuelMaxAmountChanged?.Invoke(this, MaxAmount);
+    }
 
 
     public float EmptyAmount => MaxAmount - fillAmount;
+
 
     public float FillAmount
     {
@@ -37,7 +61,7 @@ public class FuelTank
                 return;
             }
 
-            onFuelAmountChanged?.Invoke(this, this);
+            onFuelAmountChanged?.Invoke(this, fillAmount);
         }
     }
 
@@ -46,13 +70,13 @@ public class FuelTank
     {
         get
         {
-            if (separatorLeft == null)
+            if (SeparatorLeft == null)
             {
                 return 0f;
             }
             else
             {
-                return separatorLeft.value;
+                return SeparatorLeft.Value;
             }
         }
     }
@@ -60,13 +84,13 @@ public class FuelTank
     {
         get
         {
-            if (separatorRight == null)
+            if (SeparatorRight == null)
             {
                 return 1f;
             }
             else
             {
-                return separatorRight.value;
+                return SeparatorRight.Value;
             }
         }
     }

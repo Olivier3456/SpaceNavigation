@@ -30,11 +30,11 @@ public class FuelManager : MonoBehaviour
         {
             if (i > 0)
             {
-                fuelTanks[i].separatorLeft = FuelTypeSeparators[i - 1];
+                fuelTanks[i].SetSeparatorLeft(FuelTypeSeparators[i - 1]);
             }
             if (i < fuelTanks.Length - 1)
             {
-                fuelTanks[i].separatorRight = FuelTypeSeparators[i];
+                fuelTanks[i].SetSeparatorRight(FuelTypeSeparators[i]);
             }
         }
     }
@@ -43,11 +43,11 @@ public class FuelManager : MonoBehaviour
     public void TryChangeFuelTankSeparatorValue(FuelTankSeparator fuelTankSeparator, float newValue)
     {
         newValue = Mathf.Clamp01(newValue);
-        float valueDelta = newValue - fuelTankSeparator.value;
+        float valueDelta = newValue - fuelTankSeparator.Value;
         Debug.Log($"The desired new value of the Fuel Tank Separator is: {newValue}. Delta with the previous value is: {valueDelta}.");
 
         // We are asked to shrink the right side tank, and must verify if we can.
-        if (newValue > fuelTankSeparator.value)
+        if (newValue > fuelTankSeparator.Value)
         {
             if (newValue >= fuelTankSeparator.fuelTankRight.LeftBound)
             {
@@ -65,7 +65,7 @@ public class FuelManager : MonoBehaviour
             }
         }
         // We are asked to shrink the left side tank, and must verify if we can.
-        else if (newValue < fuelTankSeparator.value)
+        else if (newValue < fuelTankSeparator.Value)
         {
             if (newValue <= fuelTankSeparator.fuelTankLeft.RightBound)
             {
@@ -87,7 +87,8 @@ public class FuelManager : MonoBehaviour
             return;
         }
 
-        fuelTankSeparator.value = newValue;
-        Debug.Log($"Tank separator new value: {fuelTankSeparator.value}.");
+        // fuelTankSeparator.Value = newValue;
+        fuelTankSeparator.SetValue(newValue);
+        Debug.Log($"Tank separator new value: {fuelTankSeparator.Value}.");
     }
 }

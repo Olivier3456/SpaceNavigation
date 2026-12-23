@@ -6,77 +6,68 @@ public class FuelImage : MonoBehaviour
 {
     [SerializeField] private Image image;
 
-    private IDragPositionProvider dragPositionProviderLeft;
-    private IDragPositionProvider dragPositionProviderRight;
+    private IDragPositionProvider gaugeLeftobject;
+    private IDragPositionProvider gaugeRightObject;
 
-    // private FuelManager fuelManager;
     private FuelTank fuelTank;
 
 
-    private float totalFieldX;
+    private float FuelGaugeTotalSizeX => Mathf.Abs(gaugeLeftobject.RightBound - gaugeRightObject.LeftBound);
 
 
-    public void Init(IDragPositionProvider dragPositionProviderLeft,
-                     IDragPositionProvider dragPositionProviderRight,
-                     float totalFieldX,
-                     // FuelManager fuelManager,
+    public void Init(IDragPositionProvider gaugeLeftobject,
+                     IDragPositionProvider gaugeRightObject,
                      FuelTank fuelTank)
     {
-        this.dragPositionProviderLeft = dragPositionProviderLeft;
-        this.dragPositionProviderRight = dragPositionProviderRight;
+        this.gaugeLeftobject = gaugeLeftobject;
+        this.gaugeRightObject = gaugeRightObject;
 
-        // this.fuelManager = fuelManager;
         this.fuelTank = fuelTank;
 
-        this.totalFieldX = totalFieldX;
-
-        if (dragPositionProviderLeft is IDragEventSender dragEventSenderLeft)
-        {
-            dragEventSenderLeft.onPositionChanged += OnDrag;
-        }
-        if (dragPositionProviderRight is IDragEventSender dragEventSenderRight)
-        {
-            dragEventSenderRight.onPositionChanged += OnDrag;
-        }
 
         image.color = fuelTank.fuelTypeSO.value.color;
 
         UpdateImagePosition();
         UpdateImageSize();
 
-        fuelTank.onFuelAmountChanged += OnFuelLevelChanged;
+        fuelTank.onFuelAmountChanged += OnFuelAmountChanged;
+        fuelTank.onFuelMaxAmountChanged += OnFuelMaxAmountChanged;
     }
 
 
     private void OnDestroy()
     {
-        fuelTank.onFuelAmountChanged -= OnFuelLevelChanged;
+        fuelTank.onFuelAmountChanged -= OnFuelAmountChanged;
+        fuelTank.onFuelMaxAmountChanged -= OnFuelMaxAmountChanged;
     }
 
 
-    private void OnFuelLevelChanged(object sender, FuelTank arg)
+    private void OnFuelAmountChanged(object sender, float newAmount)
     {
         UpdateImageSize();
     }
 
-
-    private void OnDrag(object sender, EventArgs args)
+    private void OnFuelMaxAmountChanged(object sender, float e)
     {
+        UpdateImageSize();
         UpdateImagePosition();
-        UpdateImageSize();
     }
 
 
     private void UpdateImagePosition()
     {
-        float xPosition = (dragPositionProviderLeft.RightBound + dragPositionProviderRight.LeftBound) * 0.5f;
+        float t = (fuelTank.RightBound + fuelTank.LeftBound) * 0.5f;
+
+        float xPosition = Mathf.Lerp(gaugeLeftobject.RightBound, gaugeRightObject.LeftBound, t);
+
         image.rectTransform.localPosition = new Vector3(xPosition,
-                                                        image.rectTransform.anchoredPosition.y,
+                                                        image.rectTransform.localPosition.y,
                                                         0f);
     }
     private void UpdateImageSize()
     {
-        float xSize = fuelTank.FillAmount * totalFieldX;
+        float xSize = fuelTank.FillAmount * FuelGaugeTotalSizeX;
+
         image.rectTransform.sizeDelta = new Vector2(xSize, image.rectTransform.sizeDelta.y);
     }
 }
