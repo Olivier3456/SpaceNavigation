@@ -1,11 +1,11 @@
 using System;
 using UnityEngine;
 
-public class GapImageCreator : MonoBehaviour
+public class FuelTankUICreator : MonoBehaviour
 {
-    [SerializeField] private RectTransform gapImagePrefab;
+    [SerializeField] private RectTransform fuelImagePrefab;
     [SerializeField] private Transform parentUiObject;
-    [SerializeField] private Transform parentGapImages;
+    [SerializeField] private RectTransform backgroundImageRectTransform;
     [SerializeField] private FuelManager fuelManager;
     [SerializeField] private DraggableCreator draggableCreator;
     [SerializeField] private BasePositionProvider positionProviderLeft;
@@ -19,6 +19,8 @@ public class GapImageCreator : MonoBehaviour
         draggableCreator.onDraggablesCreated += OnDraggablesCreated;
     }
 
+
+
     private void OnDraggablesCreated(object sender, EventArgs e)
     {
         draggableCreator.onDraggablesCreated -= OnDraggablesCreated;
@@ -27,32 +29,35 @@ public class GapImageCreator : MonoBehaviour
 
         Debug.Log($"Found {basePositionProviders.Length} BasePositionProviders.");
 
-        CreateGapImages();
+        CreateFuelTankUI();
     }
 
-    private void CreateGapImages()
+    private void CreateFuelTankUI()
     {
         if (basePositionProviders == null || basePositionProviders.Length < 2)
         {
             return;
         }
 
-        float totalFieldX = Mathf.Abs(positionProviderLeft.XPosition + (positionProviderLeft.XSize * 0.5f) -
-                                      (positionProviderRight.XPosition - (positionProviderRight.XSize * 0.5f)));
-        Debug.Log("Total field X: " + totalFieldX);
+        float totalSizeX = Mathf.Abs(positionProviderLeft.XPosition + (positionProviderLeft.XSize * 0.5f) -
+                                    (positionProviderRight.XPosition - (positionProviderRight.XSize * 0.5f)));
+        Debug.Log("Total field X: " + totalSizeX);
+
+        backgroundImageRectTransform.sizeDelta = new Vector2(totalSizeX,
+                                                             backgroundImageRectTransform.sizeDelta.y);
 
         int instantiatedCount = 0;
         for (int i = 0; i < basePositionProviders.Length - 1; i++)
         {
-            RectTransform instantiatedRectTransform = Instantiate(gapImagePrefab, parentGapImages);
-            instantiatedRectTransform.gameObject.name = $"Gap Image {i + 1}";
+            RectTransform instantiatedRectTransform = Instantiate(fuelImagePrefab, backgroundImageRectTransform);
+            instantiatedRectTransform.gameObject.name = $"Fuel tank image {i + 1}";
 
-            GapImage gapImage = instantiatedRectTransform.GetComponent<GapImage>();
+            FuelTankUI gapImage = instantiatedRectTransform.GetComponent<FuelTankUI>();
 
 
             gapImage.Init(basePositionProviders[i],
                           basePositionProviders[i + 1],
-                          totalFieldX,
+                          totalSizeX,
                           fuelManager,
                           fuelManager.FuelTanks[i]);
 
