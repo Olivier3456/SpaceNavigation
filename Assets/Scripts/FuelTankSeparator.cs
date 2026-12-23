@@ -7,7 +7,7 @@ public class FuelTankSeparator
     public FuelTank fuelTankRight;
 
     /// <summary>
-    /// Must be between 0 and 1.
+    /// Must always be between 0 and 1.
     /// </summary>
     public float value;
 

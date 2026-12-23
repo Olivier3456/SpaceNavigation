@@ -6,37 +6,43 @@ using UnityEngine;
 public class FuelTank
 {
     public FuelTypeSO fuelTypeSO;
-    [SerializeField, Range(0f, 1f)] private float quantity;
-    // private float maxQuantity;
+    [SerializeField, Range(0f, 1f)] private float fillAmount = 0.1f;
     [SerializeField] private bool isLocked;
     public bool IsLocked => isLocked;
-
-    public float FreeQuantity => MaxQuantity - quantity;
-
 
     public FuelTankSeparator separatorLeft;
     public FuelTankSeparator separatorRight;
 
-    public event EventHandler<FuelTank> onFuelQuantityChanged;
-    public event EventHandler<FuelTank> onFuelMaxQuantityChanged;
+    public event EventHandler<FuelTank> onFuelAmountChanged;
+    public event EventHandler<FuelTank> onFuelMaxAmountChanged;
 
-    public float Quantity
+
+    public float EmptyAmount => MaxAmount - fillAmount;
+
+    public float FillAmount
     {
-        get => quantity;
+        get => fillAmount;
         set
         {
-            if (value == quantity)
+            if (value == fillAmount)
             {
                 return;
             }
 
-            quantity = Mathf.Min(value, MaxQuantity);
-            onFuelQuantityChanged?.Invoke(this, this);
+            float previousValue = fillAmount;
+            fillAmount = Mathf.Min(value, MaxAmount);
+
+            if (previousValue == fillAmount)
+            {
+                return;
+            }
+
+            onFuelAmountChanged?.Invoke(this, this);
         }
     }
 
 
-    public float LeftValue
+    public float LeftBound
     {
         get
         {
@@ -50,8 +56,7 @@ public class FuelTank
             }
         }
     }
-
-    public float RightValue
+    public float RightBound
     {
         get
         {
@@ -66,11 +71,12 @@ public class FuelTank
         }
     }
 
-    public float MaxQuantity
+
+    public float MaxAmount
     {
         get
         {
-            return RightValue - LeftValue;
+            return RightBound - LeftBound;
         }
     }
 }

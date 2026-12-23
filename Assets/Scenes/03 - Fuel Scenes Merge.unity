@@ -198,64 +198,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &240821733
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 240821735}
-  - component: {fileID: 240821734}
-  m_Layer: 0
-  m_Name: Fuel Points Spawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &240821734
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 240821733}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b3c6e379b0327042baa1e62863d57ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FuelPointsSpawner
-  fuelPointPrefab: {fileID: 7118211902306925781, guid: ed0868304e5582a45a236cf13c0b3c77, type: 3}
-  spawnRadius: 5
-  spawnCount: 1000
-  spawnParent: {fileID: 1211585333}
-  fuelPointsData:
-  - spawnWeight: 1
-    fuelTypeSO: {fileID: 11400000, guid: 8973aa5a2ece5784a9a922c907e8d8be, type: 2}
-    instantiatedCount: 0
-  - spawnWeight: 1
-    fuelTypeSO: {fileID: 11400000, guid: e06e475aa8aba454ea93a2053491aca4, type: 2}
-    instantiatedCount: 0
-  - spawnWeight: 1
-    fuelTypeSO: {fileID: 11400000, guid: 13bfeb44243db7742beeb618647f263b, type: 2}
-    instantiatedCount: 0
---- !u!4 &240821735
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 240821733}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1233951225}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &258513531
 GameObject:
   m_ObjectHideFlags: 0
@@ -383,57 +325,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &279933093
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 279933095}
-  - component: {fileID: 279933094}
-  m_Layer: 0
-  m_Name: Gap Image Creator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &279933094
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 279933093}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ad1a6683546ee0469b3a28a9abd4b57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GapImageHandler
-  fuelImagePrefab: {fileID: 0}
-  parentUiObject: {fileID: 1314466786}
-  backgroundImageRectTransform: {fileID: 0}
-  fuelManager: {fileID: 1663622581}
-  draggableCreator: {fileID: 1957880794}
-  positionProviderLeft: {fileID: 549442294}
-  positionProviderRight: {fileID: 1387983005}
---- !u!4 &279933095
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 279933093}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -48.8273, y: -0.00001, z: 1676.6825}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1565680870}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &323072575
 GameObject:
   m_ObjectHideFlags: 0
@@ -624,7 +515,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.5018867, g: 0.5018867, b: 0.5018867, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -713,7 +604,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -747,7 +638,7 @@ GameObject:
   m_Component:
   - component: {fileID: 682467063}
   m_Layer: 5
-  m_Name: Fuel Tank UI Parent
+  m_Name: Fuel UI Parent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -932,6 +823,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1233951225}
+  - component: {fileID: 1233951226}
   m_Layer: 0
   m_Name: Fuel Points
   m_TagString: Untagged
@@ -952,10 +844,35 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 240821735}
   - {fileID: 1211585333}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1233951226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233951224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b3c6e379b0327042baa1e62863d57ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FuelPointsSpawner
+  fuelPointPrefab: {fileID: 7118211902306925781, guid: ed0868304e5582a45a236cf13c0b3c77, type: 3}
+  spawnRadius: 5
+  spawnCount: 1000
+  spawnParent: {fileID: 1211585333}
+  fuelPointsData:
+  - spawnWeight: 1
+    fuelTypeSO: {fileID: 11400000, guid: 8973aa5a2ece5784a9a922c907e8d8be, type: 2}
+    instantiatedCount: 0
+  - spawnWeight: 1
+    fuelTypeSO: {fileID: 11400000, guid: e06e475aa8aba454ea93a2053491aca4, type: 2}
+    instantiatedCount: 0
+  - spawnWeight: 1
+    fuelTypeSO: {fileID: 11400000, guid: 13bfeb44243db7742beeb618647f263b, type: 2}
+    instantiatedCount: 0
 --- !u!1 &1273109521
 GameObject:
   m_ObjectHideFlags: 0
@@ -966,7 +883,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1273109522}
   m_Layer: 5
-  m_Name: Draggables parent
+  m_Name: Fuel Tank Separator UI parent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1159,7 +1076,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1192,6 +1109,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1565680870}
+  - component: {fileID: 1565680872}
+  - component: {fileID: 1565680871}
   m_Layer: 0
   m_Name: Fuel Gauge
   m_TagString: Untagged
@@ -1212,11 +1131,46 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1957880795}
-  - {fileID: 279933095}
   - {fileID: 1314466786}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1565680871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1565680869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad1a6683546ee0469b3a28a9abd4b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GapImageHandler
+  fuelImagePrefab: {fileID: 7075355820163929271, guid: 33e0c5e1dbab9da4f80aafde7f13b08c, type: 3}
+  parentUiObject: {fileID: 1314466786}
+  backgroundImageRectTransform: {fileID: 438859850}
+  fuelManager: {fileID: 1663622581}
+  fuelTankSeparatorUiCreator: {fileID: 1565680872}
+  positionProviderLeft: {fileID: 549442294}
+  positionProviderRight: {fileID: 1387983005}
+--- !u!114 &1565680872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1565680869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1d1eb15670ced64e8f0e82eaef3db1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableCreator
+  fuelTankSeparatorUIPrefab: {fileID: 3525318485390586544, guid: d34c42516107f4e4b98345c2508cca2b, type: 3}
+  instantiatedObjectsParent: {fileID: 1273109522}
+  allPositionsProvidersParent: {fileID: 1314466786}
+  positionProviderLeft: {fileID: 549442294}
+  positionProviderRight: {fileID: 1387983005}
+  fuelManager: {fileID: 1663622581}
 --- !u!1 &1663622580
 GameObject:
   m_ObjectHideFlags: 0
@@ -1270,56 +1224,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1957880793
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1957880795}
-  - component: {fileID: 1957880794}
-  m_Layer: 0
-  m_Name: Draggable Creator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1957880794
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1957880793}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a1d1eb15670ced64e8f0e82eaef3db1a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DraggableCreator
-  draggablePrefab: {fileID: 3525318485390586544, guid: d34c42516107f4e4b98345c2508cca2b, type: 3}
-  graggablesParent: {fileID: 1273109522}
-  allPositionsProvidersParent: {fileID: 1314466786}
-  positionProviderLeft: {fileID: 549442294}
-  positionProviderRight: {fileID: 1387983005}
-  fuelManager: {fileID: 1663622581}
---- !u!4 &1957880795
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1957880793}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 146.0445, y: 160.3915, z: 151.75027}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1565680870}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1993982265
 GameObject:

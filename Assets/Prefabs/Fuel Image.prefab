@@ -88,6 +88,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e84e57a75048274fa9ba91d273a0629, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GapImage
-  backgroundImage: {fileID: 573816086988250709}
-  fillImage: {fileID: 573816086988250709}
-  limitDrag: 1
+  image: {fileID: 573816086988250709}

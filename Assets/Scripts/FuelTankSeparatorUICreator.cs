@@ -1,14 +1,15 @@
 using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
-public class DraggableCreator : MonoBehaviour
+public class FuelTankSeparatorUICreator : MonoBehaviour
 {
-    [SerializeField] private Draggable draggablePrefab;
-    [SerializeField] private Transform graggablesParent;
-    [SerializeField] private RectTransform allPositionsProvidersParent;
-    [SerializeField] private BasePositionProvider positionProviderLeft;
-    [SerializeField] private BasePositionProvider positionProviderRight;
-    [SerializeField] private FuelManager fuelManager;
+    [SerializeField, Required] private FuelTankSeparatorUI fuelTankSeparatorUIPrefab;
+    [SerializeField, Required] private Transform instantiatedObjectsParent;
+    [SerializeField, Required] private RectTransform allPositionsProvidersParent;
+    [SerializeField, Required] private BasePositionProvider positionProviderLeft;
+    [SerializeField, Required] private BasePositionProvider positionProviderRight;
+    [SerializeField, Required] private FuelManager fuelManager;
 
 
     public event EventHandler onDraggablesCreated;
@@ -22,7 +23,7 @@ public class DraggableCreator : MonoBehaviour
 
         for (int i = 0; i < draggablesCount; i++)
         {
-            Draggable instantiatedGrabbable = Instantiate(draggablePrefab, graggablesParent);
+            FuelTankSeparatorUI instantiatedGrabbable = Instantiate(fuelTankSeparatorUIPrefab, instantiatedObjectsParent);
             instantiatedGrabbable.Init(allPositionsProvidersParent);
 
             float leftBound = positionProviderLeft.XPosition + (positionProviderLeft.XSize * 0.5f);

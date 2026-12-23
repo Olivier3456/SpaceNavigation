@@ -9,4 +9,7 @@ public class BasePositionProvider : MonoBehaviour, IDragPositionProvider
     public float XPosition => rectTransform.localPosition.x;
     public float YPosition => rectTransform.localPosition.y;
 
+
+    public float LeftBound => XPosition - (XSize * 0.5f);
+    public float RightBound => XPosition + (XSize * 0.5f);
 }

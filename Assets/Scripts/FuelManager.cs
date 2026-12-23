@@ -1,10 +1,11 @@
 using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 
 public class FuelManager : MonoBehaviour
 {
-    [SerializeField] private FuelTank[] fuelTanks;
+    [SerializeField, Required] private FuelTank[] fuelTanks;
     public FuelTank[] FuelTanks => fuelTanks;
 
     public FuelTankSeparator[] FuelTypeSeparators { get; private set; }
@@ -48,7 +49,7 @@ public class FuelManager : MonoBehaviour
         // We are asked to shrink the right side tank, and must verify if we can.
         if (newValue > fuelTankSeparator.value)
         {
-            if (newValue >= fuelTankSeparator.fuelTankRight.LeftValue)
+            if (newValue >= fuelTankSeparator.fuelTankRight.LeftBound)
             {
                 // The value would be equal or higher than the value of the next tank separator. We don't allow that for now.
                 return;
@@ -56,7 +57,7 @@ public class FuelManager : MonoBehaviour
 
             if (fuelTankSeparator.fuelTankRight.IsLocked)
             {
-                if (valueDelta >= fuelTankSeparator.fuelTankRight.FreeQuantity)
+                if (valueDelta >= fuelTankSeparator.fuelTankRight.EmptyAmount)
                 {
                     // We can't shrink the tank anymore.
                     return;
@@ -66,7 +67,7 @@ public class FuelManager : MonoBehaviour
         // We are asked to shrink the left side tank, and must verify if we can.
         else if (newValue < fuelTankSeparator.value)
         {
-            if (newValue <= fuelTankSeparator.fuelTankLeft.RightValue)
+            if (newValue <= fuelTankSeparator.fuelTankLeft.RightBound)
             {
                 // The value would be equal or lower than the value of the previous tank separator. We don't allow that for now.
                 return;
@@ -74,7 +75,7 @@ public class FuelManager : MonoBehaviour
 
             if (fuelTankSeparator.fuelTankLeft.IsLocked)
             {
-                if (-valueDelta > fuelTankSeparator.fuelTankLeft.FreeQuantity)
+                if (-valueDelta > fuelTankSeparator.fuelTankLeft.EmptyAmount)
                 {
                     // We can't shrink the tank anymore.
                     return;

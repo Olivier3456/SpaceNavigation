@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class Draggable : BasePositionProvider, IBeginDragHandler, IDragHandler, IDragEventSender, IDragLimitable
+public class FuelTankSeparatorUI : BasePositionProvider, IBeginDragHandler, IDragHandler, IDragEventSender, IDragLimitable
 {
     private RectTransform allPositionsProvidersParent;
 
