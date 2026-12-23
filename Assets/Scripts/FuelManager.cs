@@ -2,113 +2,6 @@ using System;
 using UnityEngine;
 
 
-[Serializable]
-public class FuelTank
-{
-    public FuelTypeSO fuelTypeSO;
-    [SerializeField, Range(0f, 1f)] private float quantity;
-    // private float maxQuantity;
-    [SerializeField] private bool isLocked;
-    public bool IsLocked => isLocked;
-
-    public float FreeQuantity => MaxQuantity - quantity;
-
-
-    public FuelTankSeparator separatorLeft;
-    public FuelTankSeparator separatorRight;
-
-    public event EventHandler<FuelTank> onFuelQuantityChanged;
-    public event EventHandler<FuelTank> onFuelMaxQuantityChanged;
-
-    public float Quantity
-    {
-        get => quantity;
-        set
-        {
-            if (value == quantity)
-            {
-                return;
-            }
-
-            quantity = Mathf.Min(value, MaxQuantity);
-            onFuelQuantityChanged?.Invoke(this, this);
-        }
-    }
-
-    public float LeftValue
-    {
-        get
-        {
-            if (separatorLeft == null)
-            {
-                return 0f;
-            }
-            else
-            {
-                return separatorLeft.value;
-            }
-        }
-    }
-
-    public float RightValue
-    {
-        get
-        {
-            if (separatorRight == null)
-            {
-                return 1f;
-            }
-            else
-            {
-                return separatorRight.value;
-            }
-        }
-    }
-
-    public float MaxQuantity
-    {
-        get
-        {
-            return RightValue - LeftValue;
-        }
-
-        // get => maxQuantity;
-        // set
-        // {
-        //     if (maxQuantity == value)
-        //     {
-        //         return;
-        //     }
-        //     maxQuantity = value;
-        //     Debug.Log($"New fuel quantity for fuel type {fuelTypeSO.value.type}: {quantity}.");
-
-        //     onFuelMaxQuantityChanged?.Invoke(this, this);
-        // }
-    }
-}
-
-
-
-public class FuelTankSeparator
-{
-    public FuelTank fuelTankLeft;
-    public FuelTank fuelTankRight;
-
-    /// <summary>
-    /// Must be between 0 and 1.
-    /// </summary>
-    public float value;
-
-    public FuelTankSeparator(FuelTank fuelTankLeft, FuelTank fuelTankRight, float value)
-    {
-        this.fuelTankLeft = fuelTankLeft;
-        this.fuelTankRight = fuelTankRight;
-        this.value = Mathf.Clamp01(value);
-    }
-}
-
-
-
 public class FuelManager : MonoBehaviour
 {
     [SerializeField] private FuelTank[] fuelTanks;
@@ -150,22 +43,16 @@ public class FuelManager : MonoBehaviour
     {
         newValue = Mathf.Clamp01(newValue);
         float valueDelta = newValue - fuelTankSeparator.value;
-
         Debug.Log($"The desired new value of the Fuel Tank Separator is: {newValue}. Delta with the previous value is: {valueDelta}.");
 
         // We are asked to shrink the right side tank, and must verify if we can.
-        if (valueDelta > 0f)
+        if (newValue > fuelTankSeparator.value)
         {
             if (newValue >= fuelTankSeparator.fuelTankRight.LeftValue)
             {
                 // The value would be equal or higher than the value of the next tank separator. We don't allow that for now.
                 return;
             }
-            // if (valueDelta >= fuelTankSeparator.fuelTankRight.MaxQuantity)
-            // {
-            //     // The value would be equal or higher than the value of the next tank separator. We don't allow that for now.
-            //     return;
-            // }
 
             if (fuelTankSeparator.fuelTankRight.IsLocked)
             {
@@ -177,18 +64,13 @@ public class FuelManager : MonoBehaviour
             }
         }
         // We are asked to shrink the left side tank, and must verify if we can.
-        else if (valueDelta < 0f)
+        else if (newValue < fuelTankSeparator.value)
         {
             if (newValue <= fuelTankSeparator.fuelTankLeft.RightValue)
             {
                 // The value would be equal or lower than the value of the previous tank separator. We don't allow that for now.
                 return;
             }
-            // if (-valueDelta >= fuelTankSeparator.fuelTankLeft.MaxQuantity)
-            // {
-            //     // The value would be equal or higher than the value of the previous tank separator. We don't allow that for now.
-            //     return;
-            // }
 
             if (fuelTankSeparator.fuelTankLeft.IsLocked)
             {
