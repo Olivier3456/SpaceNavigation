@@ -17,29 +17,27 @@ public class FuelTankSeparatorUICreator : MonoBehaviour
 
     private void Start()
     {
-        int instantiatedGrabbablesCount = 0;
+        int instantiatedUISeparatorsCount = 0;
 
-        int draggablesCount = fuelManager.FuelTanks.Length - 1;
+        int uiSeparatorsCount = fuelManager.FuelTypeSeparators.Length;
 
-        for (int i = 0; i < draggablesCount; i++)
+        for (int i = 0; i < uiSeparatorsCount; i++)
         {
             FuelTankSeparatorUI instantiatedSeparatorUI = Instantiate(fuelTankSeparatorUIPrefab, instantiatedObjectsParent);
             instantiatedSeparatorUI.Init(allPositionsProvidersParent);
 
             float leftBound = positionProviderLeft.RightBound;
             float rightBound = positionProviderRight.LeftBound;
-            float t = (float)((float)(i + 1) / (float)(draggablesCount + 1));
+            float t = fuelManager.FuelTypeSeparators[i].Value;
             float xPosition = Mathf.Lerp(leftBound, rightBound, t);
-
-            Debug.Log($"t({i}) = " + t);
 
             RectTransform instantiatedRectTransform = instantiatedSeparatorUI.GetComponent<RectTransform>();
             instantiatedRectTransform.localPosition = new(xPosition, positionProviderLeft.YPosition);
 
-            instantiatedGrabbablesCount++;
+            instantiatedUISeparatorsCount++;
         }
 
-        Debug.Log($"Created {instantiatedGrabbablesCount} draggables.");
+        Debug.Log($"Instantiated {instantiatedUISeparatorsCount} UI Fuel Separators.");
 
         onUISeparatorsCreated?.Invoke(this, EventArgs.Empty);
     }
