@@ -21,12 +21,15 @@ public class FuelPointsSpawner : MonoBehaviour
     [SerializeField] private FuelPointData[] fuelPointsData;
     [SerializeField] private AnimationCurve spawnProbabilityCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
 
+    [Header("Debug")]
+    [SerializeField] private bool log;
+
 
     void Awake()
     {
         int arraysLength = fuelPointsData.Length;
 
-        Debug.Log($"There are {arraysLength} different fuel point types to instantiate.");
+        if (log) Debug.Log($"There are {arraysLength} different fuel point types to instantiate.");
 
         float[] cumulativeSpawnWeights = new float[arraysLength];
 
@@ -40,7 +43,7 @@ public class FuelPointsSpawner : MonoBehaviour
             }
         }
 
-        Debug.Log($"Cumulative spawn weights: {cumulativeSpawnWeights[^1]}.");
+        if (log) Debug.Log($"Cumulative spawn weights: {cumulativeSpawnWeights[^1]}.");
 
 
         for (int i = 0; i < spawnCount; i++)
@@ -87,10 +90,13 @@ public class FuelPointsSpawner : MonoBehaviour
 
         spawnParent.transform.LookAt(Vector3.right);
 
-        Debug.Log($"Spawned {spawnCount} fuel points.");
-        for (int i = 0; i < arraysLength; i++)
+        if (log)
         {
-            Debug.Log($"Instantiated {fuelPointsData[i].instantiatedCount} instances of type {fuelPointsData[i].fuelTypeSO.value.type}.");
+            Debug.Log($"Spawned {spawnCount} fuel points.");
+            for (int i = 0; i < arraysLength; i++)
+            {
+                Debug.Log($"Instantiated {fuelPointsData[i].instantiatedCount} instances of type {fuelPointsData[i].fuelTypeSO.value.type}.");
+            }
         }
     }
 }

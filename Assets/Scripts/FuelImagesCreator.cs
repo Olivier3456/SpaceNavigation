@@ -12,7 +12,7 @@ public class FuelImagesCreator : MonoBehaviour
     [SerializeField, Required] private BasePositionProvider positionProviderLeft;
     [SerializeField, Required] private BasePositionProvider positionProviderRight;
 
-    private BasePositionProvider[] basePositionProviders;
+    // private BasePositionProvider[] basePositionProviders;
 
 
     private void Awake()
@@ -25,23 +25,17 @@ public class FuelImagesCreator : MonoBehaviour
     {
         fuelTankSeparatorUiCreator.onUISeparatorsCreated -= OnUISeparatorsCreated;
 
-        basePositionProviders = parentUiObject.GetComponentsInChildren<BasePositionProvider>();
-
-        Debug.Log($"Found {basePositionProviders.Length} BasePositionProviders.");
+        // basePositionProviders = parentUiObject.GetComponentsInChildren<BasePositionProvider>();
+        // Debug.Log($"Found {basePositionProviders.Length} BasePositionProviders.");
 
         CreateFuelTankUI();
     }
 
     private void CreateFuelTankUI()
     {
-        if (basePositionProviders == null || basePositionProviders.Length < 2)
-        {
-            return;
-        }
-
         // Background image.
         float totalSizeX = Mathf.Abs(positionProviderLeft.RightBound - positionProviderRight.LeftBound);
-        Debug.Log("Total size X for fuel tanks: " + totalSizeX);
+        Debug.Log("Total size X for usable fuel gauge: " + totalSizeX);
 
         backgroundImageRectTransform.sizeDelta = new Vector2(totalSizeX,
                                                              backgroundImageRectTransform.sizeDelta.y);
@@ -49,7 +43,10 @@ public class FuelImagesCreator : MonoBehaviour
 
         // Fuel images.
         int instantiatedCount = 0;
-        for (int i = 0; i < basePositionProviders.Length - 1; i++)
+        int fuelTanksToInstantiate = fuelManager.FuelTanks.Length;
+        // for (int i = 0; i < basePositionProviders.Length - 1; i++)
+        Debug.Log($"Instantiating {fuelTanksToInstantiate} fuel tank images...");
+        for (int i = 0; i < fuelManager.FuelTanks.Length; i++)
         {
             RectTransform instantiatedRectTransform = Instantiate(fuelImagePrefab, backgroundImageRectTransform);
             instantiatedRectTransform.gameObject.name = $"Fuel tank image {i + 1}";

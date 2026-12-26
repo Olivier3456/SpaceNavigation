@@ -16,12 +16,13 @@ public class FuelManager : MonoBehaviour
         // Fuel separators creation:
         if (fuelTanks.Length > 1)
         {
-            FuelTypeSeparators = new FuelTankSeparator[fuelTanks.Length - 1];
-            for (int i = 0; i < fuelTanks.Length - 1; i++)
+            int fuelTypeSeparatorsCount = fuelTanks.Length - 1;
+            FuelTypeSeparators = new FuelTankSeparator[fuelTypeSeparatorsCount];
+            for (int i = 0; i < fuelTypeSeparatorsCount; i++)
             {
-                float value = (float)i + 1 / (float)fuelTanks.Length;
+                float value = (float)((float)(i + 1) / (float)fuelTanks.Length);
                 FuelTypeSeparators[i] = new FuelTankSeparator(fuelTanks[i], fuelTanks[i + 1], value);
-                Debug.Log($"Created fuel separtor between fuel types {fuelTanks[i].fuelTypeSO.value} and {fuelTanks[i + 1].fuelTypeSO.value} with value: {value}.");
+                Debug.Log($"Created fuel separtor between fuel types {fuelTanks[i].fuelTypeSO.value.type} and {fuelTanks[i + 1].fuelTypeSO.value.type} with value: {value}.");
             }
         }
 
