@@ -19,6 +19,7 @@ public class FuelPointsSpawner : MonoBehaviour
     [SerializeField] private int spawnCount = 1000;
     [SerializeField] private RectTransform spawnParent;
     [SerializeField] private FuelPointData[] fuelPointsData;
+    [SerializeField] private AnimationCurve spawnProbabilityCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
 
 
     void Awake()
@@ -41,12 +42,32 @@ public class FuelPointsSpawner : MonoBehaviour
 
         Debug.Log($"Cumulative spawn weights: {cumulativeSpawnWeights[^1]}.");
 
+
         for (int i = 0; i < spawnCount; i++)
         {
-            Vector3 spawnPosition = spawnRadius * UnityEngine.Random.insideUnitSphere;
-            spawnPosition = new(spawnPosition.x, 0f, spawnPosition.z);
+            float distanceOnRadius = 0f;
+            bool distanceFound = false;
+            for (int j = 0; j < 100; j++)
+            {
+                float x = UnityEngine.Random.Range(0f, 1f);
+                float y = UnityEngine.Random.Range(0f, 1f);
+                if (y <= spawnProbabilityCurve.Evaluate(x))
+                {
+                    distanceOnRadius = x;
+                    distanceFound = true;
+                    break;
+                }
+            }
+            if (!distanceFound)
+            {
+                Debug.LogWarning("Spawn distance not found for this point.");
+                continue;
+            }
 
-            Quaternion localRotation = Quaternion.Euler(new Vector3(90f, 0f, 0f));
+            Vector3 spawnPosition = spawnRadius * distanceOnRadius * UnityEngine.Random.onUnitCircle;
+            // spawnPosition = new(spawnPosition.x, 0f, spawnPosition.z);
+
+            Quaternion localRotation = Quaternion.Euler(new Vector3(0f, 0f, 90f));
 
             FuelPoint instantiatedFuelPoint = Instantiate(fuelPointPrefab, spawnPosition, localRotation, spawnParent);
 
@@ -63,6 +84,8 @@ public class FuelPointsSpawner : MonoBehaviour
                 }
             }
         }
+
+        spawnParent.transform.LookAt(Vector3.right);
 
         Debug.Log($"Spawned {spawnCount} fuel points.");
         for (int i = 0; i < arraysLength; i++)
