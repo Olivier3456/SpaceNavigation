@@ -32,10 +32,12 @@ public class FuelTank
 
     private void OnLeftSeparatorValueChanged(object sender, float e)
     {
+        FillAmount = Mathf.Clamp(FillAmount, 0f, MaxAmount);
         onFuelMaxAmountChanged?.Invoke(this, MaxAmount);
     }
     private void OnRightSeparatorValueChanged(object sender, float e)
     {
+        FillAmount = Mathf.Clamp(FillAmount, 0f, MaxAmount);
         onFuelMaxAmountChanged?.Invoke(this, MaxAmount);
     }
 
@@ -54,7 +56,7 @@ public class FuelTank
             }
 
             float previousValue = fillAmount;
-            fillAmount = Mathf.Min(value, MaxAmount);
+            fillAmount = Mathf.Clamp(value, 0f, MaxAmount);
 
             if (previousValue == fillAmount)
             {

@@ -45,9 +45,10 @@ public class FuelManager : MonoBehaviour
     {
         float newValueAsked = Mathf.Clamp01(newValue);
 
+        // We clamp the value to not exceed the other bound of the left and right tanks:
         newValueAsked = Mathf.Clamp(newValueAsked, fuelTankSeparator.fuelTankLeft.LeftBound, fuelTankSeparator.fuelTankRight.RightBound);
 
-        // If needed, we now limit the value to the bound of the fuel contained by each tank:
+        // If needed, we now clamp the value to not exceed the bound of the fuel contained by the left and right tanks:
         float fuelBoundLeft = fuelTankSeparator.fuelTankLeft.IsLocked ? fuelTankSeparator.fuelTankLeft.FuelRightBound : float.MinValue;
         float fuelBoundRight = fuelTankSeparator.fuelTankRight.IsLocked ? fuelTankSeparator.fuelTankRight.FuelLeftBound : float.MaxValue;
 

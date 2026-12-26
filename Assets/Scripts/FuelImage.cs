@@ -49,7 +49,7 @@ public class FuelImage : MonoBehaviour
 
     private void OnFuelMaxAmountChanged(object sender, float e)
     {
-        UpdateImageSize();
+        // Debug.Log($"Max Fuel amount changed (new value: {e}) for fuel tank {fuelTank.fuelTypeSO.value.type}.");
         UpdateImagePosition();
     }
 
