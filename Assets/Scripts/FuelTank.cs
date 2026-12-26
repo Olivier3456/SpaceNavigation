@@ -10,8 +10,8 @@ public class FuelTank
     [SerializeField] private bool isLocked;
     public bool IsLocked => isLocked;
 
-    public FuelTankSeparator SeparatorLeft { get; private set; }
-    public FuelTankSeparator SeparatorRight { get; private set; }
+    private FuelTankSeparator separatorLeft;
+    private FuelTankSeparator separatorRight;
 
 
     public event EventHandler<float> onFuelAmountChanged;
@@ -20,13 +20,13 @@ public class FuelTank
 
     public void SetSeparatorLeft(FuelTankSeparator separatorLeft)
     {
-        SeparatorLeft = separatorLeft;
-        SeparatorLeft.onValueChanged += OnLeftSeparatorValueChanged;
+        this.separatorLeft = separatorLeft;
+        separatorLeft.onValueChanged += OnLeftSeparatorValueChanged;
     }
     public void SetSeparatorRight(FuelTankSeparator separatorRight)
     {
-        SeparatorRight = separatorRight;
-        SeparatorRight.onValueChanged += OnRightSeparatorValueChanged;
+        this.separatorRight = separatorRight;
+        this.separatorRight.onValueChanged += OnRightSeparatorValueChanged;
     }
 
 
@@ -70,13 +70,13 @@ public class FuelTank
     {
         get
         {
-            if (SeparatorLeft == null)
+            if (separatorLeft == null)
             {
                 return 0f;
             }
             else
             {
-                return SeparatorLeft.Value;
+                return separatorLeft.Value;
             }
         }
     }
@@ -84,14 +84,45 @@ public class FuelTank
     {
         get
         {
-            if (SeparatorRight == null)
+            if (separatorRight == null)
             {
                 return 1f;
             }
             else
             {
-                return SeparatorRight.Value;
+                return separatorRight.Value;
             }
+        }
+    }
+
+
+    public float FuelTankCenter
+    {
+        get
+        {
+            return Mathf.Abs(RightBound + LeftBound) * 0.5f;
+        }
+    }
+
+
+    /// <summary>
+    /// The right bound of the fuel inside the fuel tank.
+    /// </summary>
+    public float FuelRightBound
+    {
+        get
+        {
+            return FuelTankCenter + (FillAmount * 0.5f);
+        }
+    }
+    /// <summary>
+    /// The left bound of the fuel inside the fuel tank.
+    /// </summary>
+    public float FuelLeftBound
+    {
+        get
+        {
+            return FuelTankCenter - (FillAmount * 0.5f);
         }
     }
 
