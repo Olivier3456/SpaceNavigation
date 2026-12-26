@@ -41,55 +41,62 @@ public class FuelManager : MonoBehaviour
     }
 
 
-    public void TryChangeFuelTankSeparatorValue(FuelTankSeparator fuelTankSeparator, float newValue)
+    public bool TryChangeFuelTankSeparatorValue(FuelTankSeparator fuelTankSeparator, ref float newValue)
     {
-        newValue = Mathf.Clamp01(newValue);
-        float valueDelta = newValue - fuelTankSeparator.Value;
-        Debug.Log($"The desired new value of the Fuel Tank Separator is: {newValue}. Delta with the previous value is: {valueDelta}.");
+        float newValueAsked = Mathf.Clamp01(newValue);
+        float valueDelta = newValueAsked - fuelTankSeparator.Value;
+        // Debug.Log($"The desired new value of the Fuel Tank Separator is: {newValue}. Delta with the previous value is: {valueDelta}.");
 
         // We are asked to shrink the right side tank, and must verify if we can.
-        if (newValue > fuelTankSeparator.Value)
+        if (newValueAsked > fuelTankSeparator.Value)
         {
-            if (newValue >= fuelTankSeparator.fuelTankRight.LeftBound)
+            if (newValueAsked >= fuelTankSeparator.fuelTankRight.RightBound)
             {
+                Debug.Log($"newValueAsked ({newValueAsked}) >= fuelTankSeparator.fuelTankRight.RightBound ({fuelTankSeparator.fuelTankRight.RightBound}).");
                 // The value would be equal or higher than the value of the next tank separator. We don't allow that for now.
-                return;
+                return false;
             }
 
             if (fuelTankSeparator.fuelTankRight.IsLocked)
             {
                 if (valueDelta >= fuelTankSeparator.fuelTankRight.EmptyAmount)
                 {
+                    Debug.Log($"valueDelta ({valueDelta}) >= fuelTankSeparator.fuelTankRight.EmptyAmount ({fuelTankSeparator.fuelTankRight.EmptyAmount}) and fuel tank right is locked.");
                     // We can't shrink the tank anymore.
-                    return;
+                    return false;
                 }
             }
         }
         // We are asked to shrink the left side tank, and must verify if we can.
-        else if (newValue < fuelTankSeparator.Value)
+        else if (newValueAsked < fuelTankSeparator.Value)
         {
-            if (newValue <= fuelTankSeparator.fuelTankLeft.RightBound)
+            if (newValueAsked <= fuelTankSeparator.fuelTankLeft.LeftBound)
             {
+                Debug.Log($"newValueAsked ({newValueAsked}) <= fuelTankSeparator.fuelTankLeft.LeftBound ({fuelTankSeparator.fuelTankLeft.LeftBound}).");
                 // The value would be equal or lower than the value of the previous tank separator. We don't allow that for now.
-                return;
+                return false;
             }
 
             if (fuelTankSeparator.fuelTankLeft.IsLocked)
             {
                 if (-valueDelta > fuelTankSeparator.fuelTankLeft.EmptyAmount)
                 {
+                    Debug.Log($"-valueDelta ({-valueDelta}) > fuelTankSeparator.fuelTankLeft.EmptyAmount ({fuelTankSeparator.fuelTankLeft.EmptyAmount}) and fuel tank right is locked.");
                     // We can't shrink the tank anymore.
-                    return;
+                    return false;
                 }
             }
         }
         else
         {
-            return;
+            Debug.Log("newValueAsked > fuelTankSeparator.Value");
+            return false;
         }
 
         // fuelTankSeparator.Value = newValue;
-        fuelTankSeparator.SetValue(newValue);
+        fuelTankSeparator.SetValue(newValueAsked);
+        newValue = newValueAsked;
         Debug.Log($"Tank separator new value: {fuelTankSeparator.Value}.");
+        return true;
     }
 }

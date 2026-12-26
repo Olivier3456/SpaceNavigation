@@ -24,7 +24,8 @@ public class FuelTankSeparatorUICreator : MonoBehaviour
         for (int i = 0; i < uiSeparatorsCount; i++)
         {
             FuelTankSeparatorUI instantiatedSeparatorUI = Instantiate(fuelTankSeparatorUIPrefab, instantiatedObjectsParent);
-            instantiatedSeparatorUI.Init(allPositionsProvidersParent);
+            // instantiatedSeparatorUI.Init(allPositionsProvidersParent);
+            instantiatedSeparatorUI.Init(fuelManager, fuelManager.FuelTypeSeparators[i], positionProviderLeft, positionProviderRight);
 
             float leftBound = positionProviderLeft.RightBound;
             float rightBound = positionProviderRight.LeftBound;
