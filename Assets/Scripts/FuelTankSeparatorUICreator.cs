@@ -12,28 +12,28 @@ public class FuelTankSeparatorUICreator : MonoBehaviour
     [SerializeField, Required] private FuelManager fuelManager;
 
 
-    public event EventHandler onDraggablesCreated;
+    public event EventHandler onUISeparatorsCreated;
 
 
     private void Start()
     {
         int instantiatedGrabbablesCount = 0;
-        
+
         int draggablesCount = fuelManager.FuelTanks.Length - 1;
 
         for (int i = 0; i < draggablesCount; i++)
         {
-            FuelTankSeparatorUI instantiatedGrabbable = Instantiate(fuelTankSeparatorUIPrefab, instantiatedObjectsParent);
-            instantiatedGrabbable.Init(allPositionsProvidersParent);
+            FuelTankSeparatorUI instantiatedSeparatorUI = Instantiate(fuelTankSeparatorUIPrefab, instantiatedObjectsParent);
+            instantiatedSeparatorUI.Init(allPositionsProvidersParent);
 
-            float leftBound = positionProviderLeft.XPosition + (positionProviderLeft.XSize * 0.5f);
-            float rightBound = positionProviderRight.XPosition - (positionProviderRight.XSize * 0.5f);
+            float leftBound = positionProviderLeft.RightBound;
+            float rightBound = positionProviderRight.LeftBound;
             float t = (float)((float)(i + 1) / (float)(draggablesCount + 1));
             float xPosition = Mathf.Lerp(leftBound, rightBound, t);
 
             Debug.Log($"t({i}) = " + t);
 
-            RectTransform instantiatedRectTransform = instantiatedGrabbable.GetComponent<RectTransform>();
+            RectTransform instantiatedRectTransform = instantiatedSeparatorUI.GetComponent<RectTransform>();
             instantiatedRectTransform.localPosition = new(xPosition, positionProviderLeft.YPosition);
 
             instantiatedGrabbablesCount++;
@@ -41,6 +41,6 @@ public class FuelTankSeparatorUICreator : MonoBehaviour
 
         Debug.Log($"Created {instantiatedGrabbablesCount} draggables.");
 
-        onDraggablesCreated?.Invoke(this, EventArgs.Empty);
+        onUISeparatorsCreated?.Invoke(this, EventArgs.Empty);
     }
 }

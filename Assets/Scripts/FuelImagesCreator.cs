@@ -17,13 +17,13 @@ public class FuelImagesCreator : MonoBehaviour
 
     private void Awake()
     {
-        fuelTankSeparatorUiCreator.onDraggablesCreated += OnDraggablesCreated;
+        fuelTankSeparatorUiCreator.onUISeparatorsCreated += OnUISeparatorsCreated;
     }
 
 
-    private void OnDraggablesCreated(object sender, EventArgs e)
+    private void OnUISeparatorsCreated(object sender, EventArgs e)
     {
-        fuelTankSeparatorUiCreator.onDraggablesCreated -= OnDraggablesCreated;
+        fuelTankSeparatorUiCreator.onUISeparatorsCreated -= OnUISeparatorsCreated;
 
         basePositionProviders = parentUiObject.GetComponentsInChildren<BasePositionProvider>();
 
@@ -41,7 +41,7 @@ public class FuelImagesCreator : MonoBehaviour
 
         // Background image.
         float totalSizeX = Mathf.Abs(positionProviderLeft.RightBound - positionProviderRight.LeftBound);
-        Debug.Log("Total field X: " + totalSizeX);
+        Debug.Log("Total size X for fuel tanks: " + totalSizeX);
 
         backgroundImageRectTransform.sizeDelta = new Vector2(totalSizeX,
                                                              backgroundImageRectTransform.sizeDelta.y);
