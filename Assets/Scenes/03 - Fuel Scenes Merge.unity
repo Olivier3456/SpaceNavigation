@@ -539,6 +539,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 438859849}
   m_CullTransparentMesh: 1
+--- !u!1 &526207729
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 526207731}
+  - component: {fileID: 526207730}
+  m_Layer: 0
+  m_Name: Test Update Fuel Amount
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &526207730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526207729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dbda1a71aa9eea41a3f17949e872e58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestUpdateFuelAmount
+  updateRate: 0.05
+  fuelManager: {fileID: 1663622581}
+  fuelType: 1
+--- !u!4 &526207731
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526207729}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 394.46503, y: -0.00001, z: 198.88698}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &549442293
 GameObject:
   m_ObjectHideFlags: 0
@@ -1324,3 +1371,4 @@ SceneRoots:
   - {fileID: 1233951225}
   - {fileID: 1565680870}
   - {fileID: 1663622582}
+  - {fileID: 526207731}

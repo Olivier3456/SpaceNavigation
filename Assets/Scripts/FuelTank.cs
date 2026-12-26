@@ -32,39 +32,49 @@ public class FuelTank
 
     private void OnLeftSeparatorValueChanged(object sender, float e)
     {
-        FillAmount = Mathf.Clamp(FillAmount, 0f, MaxAmount);
+        // FillAmount = Mathf.Clamp(FillAmount, 0f, MaxAmount);
+        ClampFillAmount();
         onFuelMaxAmountChanged?.Invoke(this, MaxAmount);
     }
     private void OnRightSeparatorValueChanged(object sender, float e)
     {
-        FillAmount = Mathf.Clamp(FillAmount, 0f, MaxAmount);
+        // FillAmount = Mathf.Clamp(FillAmount, 0f, MaxAmount);
+        ClampFillAmount();
         onFuelMaxAmountChanged?.Invoke(this, MaxAmount);
     }
 
 
-    public float EmptyAmount => MaxAmount - fillAmount;
+    public float EmptyAmount => MaxAmount - FillAmount;
 
 
     public float FillAmount
     {
-        get => fillAmount;
+        get
+        {
+            return fillAmount;
+        }
         set
         {
-            if (value == fillAmount)
-            {
-                return;
-            }
-
             float previousValue = fillAmount;
-            fillAmount = Mathf.Clamp(value, 0f, MaxAmount);
-
-            if (previousValue == fillAmount)
+            fillAmount = value;
+            bool fillAmountClamped = ClampFillAmount();
+            if (!fillAmountClamped && previousValue != fillAmount)
             {
-                return;
+                onFuelAmountChanged?.Invoke(this, fillAmount);
             }
-
-            onFuelAmountChanged?.Invoke(this, fillAmount);
         }
+    }
+
+    private bool ClampFillAmount()
+    {
+        float clampedFillAmount = Mathf.Clamp(fillAmount, 0f, MaxAmount);
+        if (fillAmount != clampedFillAmount)
+        {
+            fillAmount = clampedFillAmount;
+            onFuelAmountChanged?.Invoke(this, fillAmount);
+            return true;
+        }
+        return false;
     }
 
 

@@ -64,4 +64,24 @@ public class FuelManager : MonoBehaviour
         // Debug.Log($"Tank separator new value: {fuelTankSeparator.Value}.");
         return true;
     }
+
+
+    public void AddFuelAmount(FuelType.Type fuelType, float valueToAdd)
+    {
+        FuelTank fuelTank = null;
+        for (int i = 0; i < fuelTanks.Length; i++)
+        {
+            if (fuelTanks[i].fuelTypeSO.value.type == fuelType)
+            {
+                fuelTank = fuelTanks[i];
+                break;
+            }
+        }
+        if (fuelTank == null)
+        {
+            Debug.LogError($"Fuel Tank not found for fuel type: {fuelType}! Cant update fuel amount.");
+            return;
+        }
+        fuelTank.FillAmount += valueToAdd;
+    }
 }
