@@ -570,7 +570,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestUpdateFuelAmount
   updateRate: 0.05
   fuelManager: {fileID: 1663622581}
-  fuelType: 1
+  fuelType: 2
 --- !u!4 &526207731
 Transform:
   m_ObjectHideFlags: 0
@@ -1361,9 +1361,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MouseCameraFieldOfViewController
   cam: {fileID: 323072578}
   mouseScrollInputAction: {fileID: 6240969308177333660, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  orthographicCamera: 1
   fovChangeSpeed: 0.025
   minCameraFOV: 1
   maxCameraFOV: 80
+  sizeChangeSpeed: 0.05
+  minCameraSize: 1
+  maxCameraSize: 10
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
