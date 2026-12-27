@@ -10,6 +10,21 @@ public class FuelManager : MonoBehaviour
 
     public FuelTankSeparator[] FuelTypeSeparators { get; private set; }
 
+    public bool HasFuel
+    {
+        get
+        {
+            for (int i = 0; i < fuelTanks.Length; i++)
+            {
+                if (fuelTanks[i].FillAmount <= 0f)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+
 
     private void Awake()
     {
@@ -40,7 +55,7 @@ public class FuelManager : MonoBehaviour
         }
     }
 
-   
+
     public void AddFuelAmount(FuelType.Type fuelType, float valueToAdd)
     {
         valueToAdd = Mathf.Max(0f, valueToAdd);

@@ -11,6 +11,8 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
 
     public FuelPointData FuelPointType { get; private set; }
 
+    private bool wasShipHereOnce;
+
 
     public void Init(FuelPointData fuelPointType, float radius)
     {
@@ -21,8 +23,24 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
         image.color = FuelPointType.fuelTypeSO.value.color;
     }
 
+
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (wasShipHereOnce)
+        {
+            return;
+        }
+
         Debug.Log("Fuel point clicked: " + FuelPointType.fuelTypeSO.value.type);
+        ShipMovement.Instance.MoveTo(transform.position, OnMovementDone);
+    }
+
+
+    public void OnMovementDone()
+    {
+        Debug.Log("Movement done!");
+        wasShipHereOnce = true;
+
+        
     }
 }
