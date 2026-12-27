@@ -2,17 +2,17 @@ using UnityEngine;
 using System;
 using UnityEngine.UI;
 
-public class FuelImage : MonoBehaviour
+public class FuelTankUI : MonoBehaviour
 {
     [SerializeField] private Image image;
 
 
-    private FuelTank fuelTank;
+    public FuelTank FuelTank { get; private set; }
 
 
     public void Init(FuelTank fuelTank)
     {
-        this.fuelTank = fuelTank;
+        this.FuelTank = fuelTank;
 
 
         image.color = fuelTank.fuelTypeSO.value.color;
@@ -27,8 +27,8 @@ public class FuelImage : MonoBehaviour
 
     private void OnDestroy()
     {
-        fuelTank.onFuelAmountChanged -= OnFuelAmountChanged;
-        fuelTank.onFuelMaxAmountChanged -= OnFuelMaxAmountChanged;
+        FuelTank.onFuelAmountChanged -= OnFuelAmountChanged;
+        FuelTank.onFuelMaxAmountChanged -= OnFuelMaxAmountChanged;
     }
 
 
@@ -46,7 +46,7 @@ public class FuelImage : MonoBehaviour
 
     private void UpdateImagePosition()
     {
-        float xPosition = GaugeUiConverter.Instance.GaugeValueToUIPosition(fuelTank.Center);
+        float xPosition = GaugeUiConverter.Instance.GaugeValueToUIPosition(FuelTank.Center);
 
         image.rectTransform.localPosition = new Vector3(xPosition,
                                                         image.rectTransform.localPosition.y,
@@ -54,7 +54,7 @@ public class FuelImage : MonoBehaviour
     }
     private void UpdateImageSize()
     {
-        float xSize = fuelTank.FillAmount * GaugeUiConverter.Instance.TotalGaugeSizeX;
+        float xSize = FuelTank.FillAmount * GaugeUiConverter.Instance.TotalGaugeSizeX;
 
         image.rectTransform.sizeDelta = new Vector2(xSize, image.rectTransform.sizeDelta.y);
     }

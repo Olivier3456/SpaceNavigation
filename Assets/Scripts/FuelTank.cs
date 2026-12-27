@@ -8,7 +8,16 @@ public class FuelTank
     public FuelTypeSO fuelTypeSO;
     [SerializeField, Range(0f, 1f)] private float fillAmount = 0.1f;
     [SerializeField] private bool isLocked;
-    public bool IsLocked => isLocked;
+    public bool IsLocked
+    {
+        get => isLocked;
+        set
+        {
+            if (value == isLocked) return;
+            isLocked = value;
+            onLockValueChanged?.Invoke(this, isLocked);
+        }
+    }
 
     private FuelTankSeparator separatorLeft;
     private FuelTankSeparator separatorRight;
@@ -16,6 +25,7 @@ public class FuelTank
 
     public event EventHandler<float> onFuelAmountChanged;
     public event EventHandler<float> onFuelMaxAmountChanged;
+    public event EventHandler<bool> onLockValueChanged;
 
 
     public void SetSeparatorLeft(FuelTankSeparator separatorLeft)

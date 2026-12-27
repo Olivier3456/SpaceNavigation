@@ -2,7 +2,7 @@ using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-public class FuelImagesCreator : MonoBehaviour
+public class FuelTankUICreator : MonoBehaviour
 {
     [SerializeField, Required] private RectTransform fuelImagePrefab;
     [SerializeField, Required] private Transform parentUiObject;
@@ -44,7 +44,7 @@ public class FuelImagesCreator : MonoBehaviour
             RectTransform instantiatedRectTransform = Instantiate(fuelImagePrefab, backgroundImageRectTransform);
             instantiatedRectTransform.gameObject.name = $"Fuel tank image {i + 1}";
 
-            FuelImage fuelTankUI = instantiatedRectTransform.GetComponent<FuelImage>();
+            FuelTankUI fuelTankUI = instantiatedRectTransform.GetComponent<FuelTankUI>();
 
 
             fuelTankUI.Init(fuelManager.FuelTanks[i]);
