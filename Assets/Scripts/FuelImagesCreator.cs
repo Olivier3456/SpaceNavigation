@@ -54,8 +54,8 @@ public class FuelImagesCreator : MonoBehaviour
             FuelImage fuelTankUI = instantiatedRectTransform.GetComponent<FuelImage>();
 
 
-            fuelTankUI.Init(positionProviderLeft,
-                            positionProviderRight,
+            fuelTankUI.Init(/*positionProviderLeft,
+                            positionProviderRight,*/
                             // totalSizeX,
                             // fuelManager,
                             fuelManager.FuelTanks[i]);

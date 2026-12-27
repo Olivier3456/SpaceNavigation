@@ -6,22 +6,12 @@ public class FuelImage : MonoBehaviour
 {
     [SerializeField] private Image image;
 
-    private IDragPositionProvider gaugeLeftobject;
-    private IDragPositionProvider gaugeRightObject;
 
     private FuelTank fuelTank;
 
 
-    private float FuelGaugeTotalSizeX => Mathf.Abs(gaugeLeftobject.RightBound - gaugeRightObject.LeftBound);
-
-
-    public void Init(IDragPositionProvider gaugeLeftobject,
-                     IDragPositionProvider gaugeRightObject,
-                     FuelTank fuelTank)
+    public void Init(FuelTank fuelTank)
     {
-        this.gaugeLeftobject = gaugeLeftobject;
-        this.gaugeRightObject = gaugeRightObject;
-
         this.fuelTank = fuelTank;
 
 
@@ -56,9 +46,7 @@ public class FuelImage : MonoBehaviour
 
     private void UpdateImagePosition()
     {
-        float t = (fuelTank.RightBound + fuelTank.LeftBound) * 0.5f;
-
-        float xPosition = Mathf.Lerp(gaugeLeftobject.RightBound, gaugeRightObject.LeftBound, t);
+        float xPosition = GaugeUiConverter.Instance.GaugeValueToUIPosition(fuelTank.Center);
 
         image.rectTransform.localPosition = new Vector3(xPosition,
                                                         image.rectTransform.localPosition.y,
@@ -66,7 +54,7 @@ public class FuelImage : MonoBehaviour
     }
     private void UpdateImageSize()
     {
-        float xSize = fuelTank.FillAmount * FuelGaugeTotalSizeX;
+        float xSize = fuelTank.FillAmount * GaugeUiConverter.Instance.TotalGaugeSizeX;
 
         image.rectTransform.sizeDelta = new Vector2(xSize, image.rectTransform.sizeDelta.y);
     }

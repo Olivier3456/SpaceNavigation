@@ -108,7 +108,7 @@ public class FuelTank
     }
 
 
-    public float FuelTankCenter
+    public float Center
     {
         get
         {
@@ -124,7 +124,7 @@ public class FuelTank
     {
         get
         {
-            return FuelTankCenter + (FillAmount * 0.5f);
+            return Center + (FillAmount * 0.5f);
         }
     }
     /// <summary>
@@ -134,7 +134,7 @@ public class FuelTank
     {
         get
         {
-            return FuelTankCenter - (FillAmount * 0.5f);
+            return Center - (FillAmount * 0.5f);
         }
     }
 

@@ -1,9 +1,9 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-public class FuelGaugeToUI : MonoBehaviour
+public class GaugeUiConverter : MonoBehaviour
 {
-    public static FuelGaugeToUI Instance { get; private set; }
+    public static GaugeUiConverter Instance { get; private set; }
 
 
     [SerializeField, Required] private BasePositionProvider positionProviderLeft;
