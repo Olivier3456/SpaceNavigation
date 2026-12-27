@@ -68,11 +68,10 @@ public class FuelPointsSpawner : MonoBehaviour
             }
 
             Vector3 spawnPosition = spawnRadius * distanceOnRadius * UnityEngine.Random.onUnitCircle;
-            // spawnPosition = new(spawnPosition.x, 0f, spawnPosition.z);
 
-            Quaternion localRotation = Quaternion.Euler(new Vector3(0f, 0f, 90f));
-
-            FuelPoint instantiatedFuelPoint = Instantiate(fuelPointPrefab, spawnPosition, localRotation, spawnParent);
+            // Local space: points lie on the canvas plane and face the same way as the canvas.
+            FuelPoint instantiatedFuelPoint = Instantiate(fuelPointPrefab, spawnParent);
+            instantiatedFuelPoint.transform.SetLocalPositionAndRotation(spawnPosition, Quaternion.identity);
 
             float randomSpawnWeight = (float)UnityEngine.Random.Range(0f, (float)cumulativeSpawnWeights[^1]);
 
@@ -80,15 +79,13 @@ public class FuelPointsSpawner : MonoBehaviour
             {
                 if (randomSpawnWeight <= cumulativeSpawnWeights[j])
                 {
-                    float fuelPointRadius = 0.05f;
+                    float fuelPointRadius = 0.025f;
                     instantiatedFuelPoint.Init(fuelPointsData[j], fuelPointRadius);
                     fuelPointsData[j].instantiatedCount++;
                     break;
                 }
             }
         }
-
-        spawnParent.transform.LookAt(Vector3.right);
 
         if (log)
         {

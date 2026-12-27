@@ -13,9 +13,9 @@ public class MouseCameraFieldOfViewController : MonoBehaviour
     [SerializeField, ShowIf("@!orthographicCamera")] private float minCameraFOV = 40f;
     [SerializeField, ShowIf("@!orthographicCamera")] private float maxCameraFOV = 80f;
 
-    [SerializeField, ShowIf("@orthographicCamera")] private float sizeChangeSpeed = 1f;
+    [SerializeField, ShowIf("@orthographicCamera")] private float sizeChangeSpeed = 0.05f;
     [SerializeField, ShowIf("@orthographicCamera")] private float minCameraSize = 1f;
-    [SerializeField, ShowIf("@orthographicCamera")] private float maxCameraSize = 100f;
+    [SerializeField, ShowIf("@orthographicCamera")] private float maxCameraSize = 10f;
 
 
     void OnEnable()
@@ -37,7 +37,7 @@ public class MouseCameraFieldOfViewController : MonoBehaviour
         if (cam.orthographic != orthographicCamera)
         {
             cam.orthographic = orthographicCamera;
-            
+
             if (cam.orthographic) Debug.LogWarning("Camera set to orthographic.");
             else Debug.LogWarning("Camera set to not orthographic.");
         }
