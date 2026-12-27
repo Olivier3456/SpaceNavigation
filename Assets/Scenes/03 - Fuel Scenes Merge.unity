@@ -886,7 +886,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShipMovement
   fuelManager: {fileID: 1663622581}
   speed: 0.25
-  fuelConsumption: 0.01
+  fuelConsumption: 0.05
 --- !u!1 &1211585329
 GameObject:
   m_ObjectHideFlags: 0
