@@ -40,33 +40,32 @@ public class FuelManager : MonoBehaviour
         }
     }
 
-
-    public bool TryChangeFuelTankSeparatorValue(FuelTankSeparator fuelTankSeparator, ref float newValue)
+   
+    public void AddFuelAmount(FuelType.Type fuelType, float valueToAdd)
     {
-        float newValueAsked = Mathf.Clamp01(newValue);
+        valueToAdd = Mathf.Max(0f, valueToAdd);
+        FuelTank target = FindFuelTankByType(fuelType);
+        if (target == null) return;
+        target.FillAmount += valueToAdd;
+    }
 
-        // We clamp the value to not exceed the other bound of the left and right tanks:
-        newValueAsked = Mathf.Clamp(newValueAsked, fuelTankSeparator.fuelTankLeft.LeftBound, fuelTankSeparator.fuelTankRight.RightBound);
+    public void SubstractFuelAmount(FuelType.Type fuelType, float valueToRemove)
+    {
+        valueToRemove = Mathf.Max(0f, valueToRemove);
+        FuelTank target = FindFuelTankByType(fuelType);
+        if (target == null) return;
+        target.FillAmount -= valueToRemove;
+    }
 
-        // If needed, we now clamp the value to not exceed the bound of the fuel contained by the left and right tanks:
-        float fuelBoundLeft = fuelTankSeparator.fuelTankLeft.IsLocked ? fuelTankSeparator.fuelTankLeft.FuelRightBound : float.MinValue;
-        float fuelBoundRight = fuelTankSeparator.fuelTankRight.IsLocked ? fuelTankSeparator.fuelTankRight.FuelLeftBound : float.MaxValue;
-
-        newValueAsked = Mathf.Clamp(newValueAsked, fuelBoundLeft, fuelBoundRight);
-
-        if (newValueAsked == fuelTankSeparator.Value)
-        {
-            return false;
-        }
-
-        fuelTankSeparator.SetValue(newValueAsked);
-        newValue = newValueAsked;
-        // Debug.Log($"Tank separator new value: {fuelTankSeparator.Value}.");
-        return true;
+    public void SetFuelAmount(FuelType.Type fuelType, float newValue)
+    {
+        FuelTank target = FindFuelTankByType(fuelType);
+        if (target == null) return;
+        target.FillAmount = newValue;
     }
 
 
-    public void AddFuelAmount(FuelType.Type fuelType, float valueToAdd)
+    private FuelTank FindFuelTankByType(FuelType.Type fuelType)
     {
         FuelTank fuelTank = null;
         for (int i = 0; i < fuelTanks.Length; i++)
@@ -79,9 +78,9 @@ public class FuelManager : MonoBehaviour
         }
         if (fuelTank == null)
         {
-            Debug.LogError($"Fuel Tank not found for fuel type: {fuelType}! Cant update fuel amount.");
-            return;
+            Debug.LogError($"Fuel Tank not found for fuel type: {fuelType}!");
+            return null;
         }
-        fuelTank.FillAmount += valueToAdd;
+        return fuelTank;
     }
 }

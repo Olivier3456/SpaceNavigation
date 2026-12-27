@@ -49,7 +49,7 @@ public class FuelTankSeparatorUI : BasePositionProvider, IBeginDragHandler, IDra
 
             float newValueAsked = GaugeUiConverter.Instance.UiPositionToGaugeValue(newPosX);
 
-            if (!fuelManager.TryChangeFuelTankSeparatorValue(fuelTankSeparator, ref newValueAsked))
+            if (!fuelTankSeparator.TryChangeValue(ref newValueAsked))
             {
                 return;
             }

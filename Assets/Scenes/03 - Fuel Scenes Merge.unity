@@ -555,7 +555,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &526207730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -907,7 +907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FuelPointsSpawner
   fuelPointPrefab: {fileID: 7118211902306925781, guid: ed0868304e5582a45a236cf13c0b3c77, type: 3}
-  spawnRadius: 5
+  spawnRadius: 20
   spawnCount: 1000
   spawnParent: {fileID: 1211585333}
   fuelPointsData:
@@ -919,6 +919,9 @@ MonoBehaviour:
     instantiatedCount: 0
   - spawnWeight: 1
     fuelTypeSO: {fileID: 11400000, guid: 13bfeb44243db7742beeb618647f263b, type: 2}
+    instantiatedCount: 0
+  - spawnWeight: 1
+    fuelTypeSO: {fileID: 11400000, guid: 7070dd2b8702eac45ae3ca09ab9f2c0c, type: 2}
     instantiatedCount: 0
   spawnProbabilityCurve:
     serializedVersion: 2
