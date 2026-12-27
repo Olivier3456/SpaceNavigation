@@ -32,7 +32,7 @@ public class GaugeUiConverter : MonoBehaviour
     {
         return Mathf.InverseLerp(GaugeLeftBound, GaugeRightBound, uiPosition);
     }
-    
+
 
     public float TotalGaugeSizeX => Mathf.Abs(GaugeLeftBound - GaugeRightBound);
 
@@ -40,6 +40,7 @@ public class GaugeUiConverter : MonoBehaviour
 
     public float GaugeRightBound => positionProviderRight.LeftBound;
 
+    public float UiYPosition => positionProviderLeft.YPosition;
 
 
 

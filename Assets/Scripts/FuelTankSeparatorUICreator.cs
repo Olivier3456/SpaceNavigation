@@ -24,16 +24,7 @@ public class FuelTankSeparatorUICreator : MonoBehaviour
         for (int i = 0; i < uiSeparatorsCount; i++)
         {
             FuelTankSeparatorUI instantiatedSeparatorUI = Instantiate(fuelTankSeparatorUIPrefab, instantiatedObjectsParent);
-            // instantiatedSeparatorUI.Init(allPositionsProvidersParent);
-            instantiatedSeparatorUI.Init(fuelManager, fuelManager.FuelTypeSeparators[i], positionProviderLeft, positionProviderRight);
-
-            float leftBound = positionProviderLeft.RightBound;
-            float rightBound = positionProviderRight.LeftBound;
-            float t = fuelManager.FuelTypeSeparators[i].Value;
-            float xPosition = Mathf.Lerp(leftBound, rightBound, t);
-
-            RectTransform instantiatedRectTransform = instantiatedSeparatorUI.GetComponent<RectTransform>();
-            instantiatedRectTransform.localPosition = new(xPosition, positionProviderLeft.YPosition);
+            instantiatedSeparatorUI.Init(fuelManager, fuelManager.FuelTypeSeparators[i]);
 
             instantiatedUISeparatorsCount++;
         }

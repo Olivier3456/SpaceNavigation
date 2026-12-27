@@ -12,23 +12,22 @@ public class FuelTankSeparatorUI : BasePositionProvider, IBeginDragHandler, IDra
     private FuelTankSeparator fuelTankSeparator;
 
 
-    private BasePositionProvider positionProviderLeft;
-    private BasePositionProvider positionProviderRight;
-   
-
-    public void Init(FuelManager fuelManager, FuelTankSeparator fuelTankSeparator, BasePositionProvider positionProviderLeft, BasePositionProvider positionProviderRight)
+    public void Init(FuelManager fuelManager, FuelTankSeparator fuelTankSeparator)
     {
         this.fuelManager = fuelManager;
         this.fuelTankSeparator = fuelTankSeparator;
-        this.positionProviderLeft = positionProviderLeft;
-        this.positionProviderRight = positionProviderRight;
+
+        float xPosition = GaugeUiConverter.Instance.GaugeValueToUIPosition(fuelTankSeparator.Value);
+        float yPosition = GaugeUiConverter.Instance.UiYPosition;
+
+        rectTransform.localPosition = new(xPosition, yPosition);
     }
 
 
     private void Start()
     {
         parentRect = rectTransform.parent as RectTransform;
-        }
+    }
 
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -46,24 +45,17 @@ public class FuelTankSeparatorUI : BasePositionProvider, IBeginDragHandler, IDra
         // Pointer position converted into the parent's local space: independent of the Canvas scale
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, eventData.position, eventData.pressEventCamera, out Vector2 localPointer))
         {
-            // float currentPosX = rectTransform.localPosition.x;
             float newPosX = localPointer.x + pointerOffset.x;
 
-            float leftBound = positionProviderLeft.RightBound;
-            float rightBound = positionProviderRight.LeftBound;
-
-            float newValueAsked = Mathf.InverseLerp(leftBound, rightBound, newPosX);
-
-            // Debug.Log($"left bound: {leftBound}. right bound: {rightBound}. new pos x : {newPosX}. new value asked: {newValueAsked}.");
+            float newValueAsked = GaugeUiConverter.Instance.UiPositionToGaugeValue(newPosX);
 
             if (!fuelManager.TryChangeFuelTankSeparatorValue(fuelTankSeparator, ref newValueAsked))
             {
                 return;
             }
 
-            newPosX = Mathf.Lerp(leftBound, rightBound, newValueAsked);
+            newPosX = GaugeUiConverter.Instance.GaugeValueToUIPosition(newValueAsked);
 
-           
             rectTransform.localPosition = new(newPosX,
                                               rectTransform.localPosition.y,
                                               rectTransform.localPosition.z);

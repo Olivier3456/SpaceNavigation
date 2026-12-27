@@ -12,8 +12,6 @@ public class FuelImagesCreator : MonoBehaviour
     [SerializeField, Required] private BasePositionProvider positionProviderLeft;
     [SerializeField, Required] private BasePositionProvider positionProviderRight;
 
-    // private BasePositionProvider[] basePositionProviders;
-
 
     private void Awake()
     {
@@ -24,10 +22,6 @@ public class FuelImagesCreator : MonoBehaviour
     private void OnUISeparatorsCreated(object sender, EventArgs e)
     {
         fuelTankSeparatorUiCreator.onUISeparatorsCreated -= OnUISeparatorsCreated;
-
-        // basePositionProviders = parentUiObject.GetComponentsInChildren<BasePositionProvider>();
-        // Debug.Log($"Found {basePositionProviders.Length} BasePositionProviders.");
-
         CreateFuelTankUI();
     }
 
@@ -44,7 +38,6 @@ public class FuelImagesCreator : MonoBehaviour
         // Fuel images.
         int instantiatedCount = 0;
         int fuelTanksToInstantiate = fuelManager.FuelTanks.Length;
-        // for (int i = 0; i < basePositionProviders.Length - 1; i++)
         Debug.Log($"Instantiating {fuelTanksToInstantiate} fuel tank images...");
         for (int i = 0; i < fuelManager.FuelTanks.Length; i++)
         {
@@ -54,11 +47,7 @@ public class FuelImagesCreator : MonoBehaviour
             FuelImage fuelTankUI = instantiatedRectTransform.GetComponent<FuelImage>();
 
 
-            fuelTankUI.Init(/*positionProviderLeft,
-                            positionProviderRight,*/
-                            // totalSizeX,
-                            // fuelManager,
-                            fuelManager.FuelTanks[i]);
+            fuelTankUI.Init(fuelManager.FuelTanks[i]);
 
             instantiatedCount++;
         }
