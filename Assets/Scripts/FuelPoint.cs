@@ -33,17 +33,27 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
         }
 
         Debug.Log("Fuel point clicked: " + FuelPointType.fuelTypeSO.value.type);
-        ShipMovement.Instance.MoveTo(transform.position, this);
-        ShipMovement.Instance.onMovementDone += OnMovementDone;
+
+        if (ShipMovement.Instance.MoveTo(transform.position, this))
+        {
+            ShipMovement.Instance.onMovementDone += OnMovementDone;
+            Debug.Log("Will deactivate this fuel point: " + FuelPointType.fuelTypeSO.value.type);
+        }
     }
 
 
-    public void OnMovementDone(object sender, EventArgs args)
+
+    public void OnMovementDone(object sender, FuelPoint fuelPoint)
     {
-        Debug.Log("Movement done!");
-        wasShipHereOnce = true;
         ShipMovement.Instance.onMovementDone -= OnMovementDone;
 
+        if (fuelPoint != this)
+        {
+            return;
+        }
+
+        Debug.Log("Movement done!");
+        wasShipHereOnce = true;
         float alpha = 0.25f;
         image.color = new Color(image.color.r,
                                 image.color.g,
