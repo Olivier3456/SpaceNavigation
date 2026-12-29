@@ -6,7 +6,7 @@ public class ShipMovement : MonoBehaviour
     [SerializeField] private FuelManager fuelManager;
     [SerializeField] private float speed = 1f;
     [SerializeField] private float fuelConsumption = 1f;
-    [SerializeField] private bool canGoElseWhereWhenMoving;
+    [SerializeField] private bool canGoElsewhereWhenMoving;
 
     public bool IsMoving => t < 1f;
 
@@ -22,6 +22,7 @@ public class ShipMovement : MonoBehaviour
 
 
     public event EventHandler<FuelPoint> onMovementDone;
+    public event EventHandler<FuelPoint> onMovementBegin;
 
 
     public static ShipMovement Instance { get; private set; }
@@ -48,9 +49,9 @@ public class ShipMovement : MonoBehaviour
 
     public bool MoveTo(Vector3 destination, FuelPoint fuelPoint)
     {
-        if (IsMoving && !canGoElseWhereWhenMoving)
+        if (IsMoving && !canGoElsewhereWhenMoving)
         {
-            Debug.LogWarning("The ship is already moving. Can't move elsewhere");
+            Debug.LogWarning("The ship is already on a trajectory. Can't set a new destination right now.");
             return false;
         }
 
@@ -60,6 +61,7 @@ public class ShipMovement : MonoBehaviour
         t = 0f;
         FuelPointMovingTowards = fuelPoint;
         FuelPointStandingOn = null;
+        onMovementBegin?.Invoke(this, FuelPointMovingTowards);
         return true;
     }
 

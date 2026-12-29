@@ -7,12 +7,13 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private Image image;
 
-    [SerializeField] private float minQuantityToExist = 0.01f;
+    [SerializeField] private float minQuantityToBeActive = 0.01f;
 
 
     public FuelPointData FuelPointType { get; private set; }
 
-    private bool wasShipHereOnce;
+
+    public bool IsFuelPointActive { get; private set; } = true;
 
 
     public float CurrentFuelQuantity { get; private set; }
@@ -58,7 +59,7 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (wasShipHereOnce)
+        if (!IsFuelPointActive)
         {
             return;
         }
@@ -67,10 +68,11 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
 
         if (ShipMovement.Instance.MoveTo(transform.position, this))
         {
-            ShipMovement.Instance.onMovementDone += OnMovementDone;
-            Debug.Log("Will deactivate this fuel point: " + FuelPointType.fuelTypeSO.value.type);
+            ShipMovement.Instance.onMovementBegin += OnShipMovementBegin;
+            // Debug.Log("Will deactivate this fuel point: " + FuelPointType.fuelTypeSO.value.type);
         }
     }
+
 
 
     public bool ReduceFuelQuantity(float quantityToRemove, out float quantityReallyRemoved)
@@ -90,28 +92,33 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
         quantityReallyRemoved = previousQuantity - CurrentFuelQuantity;
 
         UpdateSize();
+        TryDeactivateFuelPoint(0f); // The ship is scooping fuel: only disable the fuel point if its totally empty.
 
         return true;
     }
 
 
-
-
-    public void OnMovementDone(object sender, FuelPoint fuelPoint)
+    private void TryDeactivateFuelPoint(float minThreshold)
     {
-        ShipMovement.Instance.onMovementDone -= OnMovementDone;
-
-        if (fuelPoint != this)
+        if (CurrentFuelQuantity > minThreshold)
         {
             return;
         }
 
-        Debug.Log("Movement done!");
-        wasShipHereOnce = true;
-        float alpha = 0.25f;
-        image.color = new Color(image.color.r,
-                                image.color.g,
-                                image.color.b,
-                                alpha);
+        image.gameObject.SetActive(false);
+        IsFuelPointActive = false;
+    }
+
+
+    private void OnShipMovementBegin(object sender, FuelPoint fuelPoint)
+    {
+        if (fuelPoint == this)
+        {
+            Debug.LogError("This should not happen!");
+            return;
+        }
+
+        ShipMovement.Instance.onMovementBegin -= OnShipMovementBegin;
+        TryDeactivateFuelPoint(minQuantityToBeActive);
     }
 }

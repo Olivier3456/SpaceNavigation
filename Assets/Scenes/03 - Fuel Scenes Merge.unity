@@ -887,7 +887,7 @@ MonoBehaviour:
   fuelManager: {fileID: 1663622581}
   speed: 0.25
   fuelConsumption: 0.025
-  canGoElseWhereWhenMoving: 1
+  canGoElsewhereWhenMoving: 1
 --- !u!1 &1211585329
 GameObject:
   m_ObjectHideFlags: 0
