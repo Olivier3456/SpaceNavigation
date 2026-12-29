@@ -48,26 +48,26 @@ public class FuelPointsSpawner : MonoBehaviour
 
         for (int i = 0; i < spawnCount; i++)
         {
-            float distanceOnRadius = 0f;
-            bool distanceFound = false;
+            bool spawnPositionFound = false;
+            Vector3 candidateSpawnPosition = Vector3.zero;
             for (int j = 0; j < 100; j++)
             {
+                candidateSpawnPosition = UnityEngine.Random.insideUnitCircle;
                 float x = UnityEngine.Random.Range(0f, 1f);
-                float y = UnityEngine.Random.Range(0f, 1f);
+                float y = Vector3.Distance(Vector3.zero, candidateSpawnPosition);
                 if (y <= spawnProbabilityCurve.Evaluate(x))
                 {
-                    distanceOnRadius = x;
-                    distanceFound = true;
+                    spawnPositionFound = true;
                     break;
                 }
             }
-            if (!distanceFound)
+            if (!spawnPositionFound)
             {
                 Debug.LogWarning("Spawn distance not found for this point.");
                 continue;
             }
 
-            Vector3 spawnPosition = spawnRadius * distanceOnRadius * UnityEngine.Random.onUnitCircle;
+            Vector3 spawnPosition = spawnRadius * candidateSpawnPosition;
 
             // Local space: points lie on the canvas plane and face the same way as the canvas.
             FuelPoint instantiatedFuelPoint = Instantiate(fuelPointPrefab, spawnParent);
