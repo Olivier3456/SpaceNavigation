@@ -79,8 +79,8 @@ public class FuelPointsSpawner : MonoBehaviour
             {
                 if (randomSpawnWeight <= cumulativeSpawnWeights[j])
                 {
-                    float fuelPointRadius = 0.025f;
-                    instantiatedFuelPoint.Init(fuelPointsData[j], fuelPointRadius);
+                    // float fuelPointRadius = 0.025f;
+                    instantiatedFuelPoint.Init(fuelPointsData[j]); //, fuelPointRadius);
                     fuelPointsData[j].instantiatedCount++;
                     break;
                 }

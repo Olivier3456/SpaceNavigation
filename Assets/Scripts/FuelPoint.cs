@@ -7,20 +7,37 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private Image image;
 
-    public float Radius { get; private set; }
-
 
     public FuelPointData FuelPointType { get; private set; }
 
     private bool wasShipHereOnce;
 
 
-    public void Init(FuelPointData fuelPointType, float radius)
+    public float Size { get; private set; }
+
+
+    public void Init(FuelPointData fuelPointType) //, float radius)
     {
         FuelPointType = fuelPointType;
-        Radius = radius;
 
-        image.rectTransform.sizeDelta = new(Radius * 2f, Radius * 2f);
+        float minSize = fuelPointType.fuelTypeSO.value.sizeMin;
+        float maxSize = fuelPointType.fuelTypeSO.value.sizeMax;
+        AnimationCurve sizeCurve = fuelPointType.fuelTypeSO.value.sizeRepartitionCurve;
+
+        float candidateSize = minSize;
+        for (int j = 0; j < 100; j++)
+        {
+            candidateSize = (float)UnityEngine.Random.Range(minSize, maxSize);
+            float x = (float)UnityEngine.Random.Range(0f, 1f);
+            if (candidateSize <= sizeCurve.Evaluate(x))
+            {
+                break;
+            }
+        }
+
+        Size = candidateSize;
+
+        image.rectTransform.sizeDelta = new(candidateSize, candidateSize);
         image.color = FuelPointType.fuelTypeSO.value.color;
     }
 
