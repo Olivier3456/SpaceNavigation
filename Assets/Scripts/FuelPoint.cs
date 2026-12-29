@@ -7,38 +7,52 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private Image image;
 
+    [SerializeField] private float minQuantityToExist = 0.01f;
+
 
     public FuelPointData FuelPointType { get; private set; }
 
     private bool wasShipHereOnce;
 
 
-    public float Size { get; private set; }
+    public float CurrentFuelQuantity { get; private set; }
+
+
+    private const float SIZE_FACTOR = 0.5f;
 
 
     public void Init(FuelPointData fuelPointType) //, float radius)
     {
         FuelPointType = fuelPointType;
 
-        float minSize = fuelPointType.fuelTypeSO.value.sizeMin;
-        float maxSize = fuelPointType.fuelTypeSO.value.sizeMax;
-        AnimationCurve sizeCurve = fuelPointType.fuelTypeSO.value.sizeRepartitionCurve;
+        float minFuelQuantity = fuelPointType.fuelTypeSO.value.minFuelQuantity;
+        float maxFuelQuantity = fuelPointType.fuelTypeSO.value.maxFuelQuantity;
+        AnimationCurve fuelQuantityCurve = fuelPointType.fuelTypeSO.value.fuelQuantityProbabilityCurve;
 
-        float candidateSize = minSize;
+        float candidateFuelQuantity = minFuelQuantity;
         for (int j = 0; j < 100; j++)
         {
-            candidateSize = (float)UnityEngine.Random.Range(minSize, maxSize);
+            candidateFuelQuantity = (float)UnityEngine.Random.Range(minFuelQuantity, maxFuelQuantity);
             float x = (float)UnityEngine.Random.Range(0f, 1f);
-            if (candidateSize <= sizeCurve.Evaluate(x))
+            if (candidateFuelQuantity <= fuelQuantityCurve.Evaluate(x))
             {
                 break;
             }
         }
 
-        Size = candidateSize;
+        CurrentFuelQuantity = candidateFuelQuantity;
 
-        image.rectTransform.sizeDelta = new(candidateSize, candidateSize);
+        UpdateSize();
+
         image.color = FuelPointType.fuelTypeSO.value.color;
+    }
+
+
+
+    private void UpdateSize()
+    {
+        image.rectTransform.sizeDelta = new(CurrentFuelQuantity * SIZE_FACTOR,
+                                           CurrentFuelQuantity * SIZE_FACTOR);
     }
 
 
@@ -57,6 +71,29 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
             Debug.Log("Will deactivate this fuel point: " + FuelPointType.fuelTypeSO.value.type);
         }
     }
+
+
+    public bool ReduceFuelQuantity(float quantityToRemove, out float quantityReallyRemoved)
+    {
+        if (CurrentFuelQuantity <= 0f)
+        {
+            quantityReallyRemoved = 0f;
+            return false;
+        }
+        float previousQuantity = CurrentFuelQuantity;
+
+        quantityToRemove = Mathf.Max(0f, quantityToRemove);
+
+        CurrentFuelQuantity -= quantityToRemove;
+        CurrentFuelQuantity = Mathf.Max(0f, CurrentFuelQuantity);
+
+        quantityReallyRemoved = previousQuantity - CurrentFuelQuantity;
+
+        UpdateSize();
+
+        return true;
+    }
+
 
 
 

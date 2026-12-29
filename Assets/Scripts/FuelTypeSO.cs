@@ -14,7 +14,7 @@ public struct FuelType
     public enum Type { White, Blue, Red, Yellow, Orange }
     public Type type;
     public Color color;
-    public float sizeMin;
-    public float sizeMax;
-    public AnimationCurve sizeRepartitionCurve;
+    public float minFuelQuantity;
+    public float maxFuelQuantity;
+    public AnimationCurve fuelQuantityProbabilityCurve;
 }

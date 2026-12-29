@@ -15,9 +15,9 @@ MonoBehaviour:
   value:
     type: 3
     color: {r: 1, g: 0.8787335, b: 0, a: 1}
-    sizeMin: 0.03
-    sizeMax: 0.5
-    sizeRepartitionCurve:
+    minFuelQuantity: 0.05
+    maxFuelQuantity: 0.5
+    fuelQuantityProbabilityCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3

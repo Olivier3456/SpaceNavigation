@@ -71,7 +71,10 @@ public class ShipMovement : MonoBehaviour
             if (FuelPointStandingOn != null)
             {
                 float fuelFillRate = 0.005f;
-                fuelManager.AddFuelAmount(FuelPointStandingOn.FuelPointType.fuelTypeSO.value.type, fuelFillRate);
+                if (FuelPointStandingOn.ReduceFuelQuantity(fuelFillRate, out float quantityReallyRemoved))
+                {
+                    fuelManager.AddFuelAmount(FuelPointStandingOn.FuelPointType.fuelTypeSO.value.type, quantityReallyRemoved);
+                }
             }
             return;
         }
