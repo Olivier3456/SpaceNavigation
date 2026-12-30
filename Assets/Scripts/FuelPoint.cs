@@ -1,11 +1,12 @@
 using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class FuelPoint : MonoBehaviour, IPointerClickHandler
 {
-    [SerializeField] private Image image;
+    [SerializeField, Required] private Image image;
 
     [SerializeField] private float minQuantityToBeActive = 0.01f;
 

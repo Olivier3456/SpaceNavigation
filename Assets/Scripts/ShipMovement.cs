@@ -1,9 +1,11 @@
 using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 public class ShipMovement : MonoBehaviour
 {
-    [SerializeField] private FuelManager fuelManager;
+    [SerializeField, Required] private FuelManager fuelManager;
+    [SerializeField, Required] private Transform transformToMove;
     [SerializeField] private float speed = 1f;
     [SerializeField] private float fuelConsumption = 1f;
     [SerializeField] private bool canGoElsewhereWhenMoving;
@@ -70,15 +72,6 @@ public class ShipMovement : MonoBehaviour
     {
         if (!IsMoving)
         {
-            // Now in FuelScoopManager.
-            // if (FuelPointStandingOn != null)
-            // {
-            //     float fuelFillRate = 0.005f;
-            //     if (FuelPointStandingOn.ReduceFuelQuantity(fuelFillRate, out float quantityReallyRemoved))
-            //     {
-            //         fuelManager.AddFuelAmount(FuelPointStandingOn.FuelPointType.fuelTypeSO.value.type, quantityReallyRemoved);
-            //     }
-            // }
             return;
         }
 
@@ -93,7 +86,7 @@ public class ShipMovement : MonoBehaviour
         float increment = Time.deltaTime * speed / currentMoveLength;
         t += increment;
         t = Mathf.Clamp01(t);
-        transform.position = Vector3.Lerp(currentStartPoint, currentDestination, t);
+        transformToMove.position = Vector3.Lerp(currentStartPoint, currentDestination, t);
 
         fuelManager.SubstractFuelAmount(FuelType.Type.Blue, increment * fuelConsumption);
         fuelManager.SubstractFuelAmount(FuelType.Type.Red, increment * fuelConsumption);

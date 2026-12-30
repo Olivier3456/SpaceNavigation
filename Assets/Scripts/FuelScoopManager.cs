@@ -1,14 +1,13 @@
-using System;
-using TMPro;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class FuelScoopManager : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    [SerializeField] private Button button;
-    [SerializeField] private ShipMovement shipMovement;
-    [SerializeField] private FuelManager fuelManager;
+    [SerializeField, Required] private Button button;
+    [SerializeField, Required] private ShipMovement shipMovement;
+    [SerializeField, Required] private FuelManager fuelManager;
     [SerializeField] private float fuelFillRate = 0.0025f;
 
 

@@ -102,11 +102,11 @@ public class FuelManager : MonoBehaviour
                 break;
             }
         }
-        if (fuelTank == null)
-        {
-            Debug.LogError($"Fuel Tank not found for fuel type: {fuelType}!");
-            return null;
-        }
+        // if (fuelTank == null)
+        // {
+        //     Debug.LogError($"Fuel Tank not found for fuel type: {fuelType}!");
+        //     return null;
+        // }
         return fuelTank;
     }
 }
