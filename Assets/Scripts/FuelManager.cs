@@ -80,6 +80,13 @@ public class FuelManager : MonoBehaviour
     }
 
 
+    public float GetFuelTankEmptyAmount(FuelType.Type fuelType)
+    {
+        FuelTank fuelTank = FindFuelTankByType(fuelType);
+        return fuelTank.EmptyAmount;
+    }
+
+
     private FuelTank FindFuelTankByType(FuelType.Type fuelType)
     {
         FuelTank fuelTank = null;

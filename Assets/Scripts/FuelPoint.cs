@@ -10,7 +10,7 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
     [SerializeField] private float minQuantityToBeActive = 0.01f;
 
 
-    public FuelPointData FuelPointType { get; private set; }
+    public FuelPointData Data { get; private set; }
 
 
     public bool IsFuelPointActive { get; private set; } = true;
@@ -22,13 +22,13 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
     private const float SIZE_FACTOR = 0.5f;
 
 
-    public void Init(FuelPointData fuelPointType) //, float radius)
+    public void Init(FuelPointData fuelPointData) //, float radius)
     {
-        FuelPointType = fuelPointType;
+        Data = fuelPointData;
 
-        float minFuelQuantity = fuelPointType.fuelTypeSO.value.minFuelQuantity;
-        float maxFuelQuantity = fuelPointType.fuelTypeSO.value.maxFuelQuantity;
-        AnimationCurve fuelQuantityCurve = fuelPointType.fuelTypeSO.value.fuelQuantityProbabilityCurve;
+        float minFuelQuantity = fuelPointData.fuelTypeSO.value.minFuelQuantity;
+        float maxFuelQuantity = fuelPointData.fuelTypeSO.value.maxFuelQuantity;
+        AnimationCurve fuelQuantityCurve = fuelPointData.fuelTypeSO.value.fuelQuantityProbabilityCurve;
 
         float candidateFuelQuantity = minFuelQuantity;
         for (int j = 0; j < 100; j++)
@@ -45,7 +45,7 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
 
         UpdateSize();
 
-        image.color = FuelPointType.fuelTypeSO.value.color;
+        image.color = Data.fuelTypeSO.value.color;
     }
 
 
@@ -64,7 +64,7 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
             return;
         }
 
-        Debug.Log("Fuel point clicked: " + FuelPointType.fuelTypeSO.value.type);
+        Debug.Log("Fuel point clicked: " + Data.fuelTypeSO.value.type);
 
         if (ShipMovement.Instance.MoveTo(transform.position, this))
         {
@@ -74,8 +74,7 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
     }
 
 
-
-    public bool ReduceFuelQuantity(float quantityToRemove, out float quantityReallyRemoved)
+    public bool TryReduceFuelQuantity(float quantityToRemove, out float quantityReallyRemoved)
     {
         if (CurrentFuelQuantity <= 0f)
         {

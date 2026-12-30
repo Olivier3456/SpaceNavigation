@@ -17,8 +17,8 @@ public class ShipMovement : MonoBehaviour
     private float t = 1f;
 
 
-    private FuelPoint FuelPointMovingTowards;
-    private FuelPoint FuelPointStandingOn;
+    private FuelPoint fuelPointMovingTowards;
+    public FuelPoint FuelPointStandingOn { get; private set; }
 
 
     public event EventHandler<FuelPoint> onMovementDone;
@@ -59,9 +59,9 @@ public class ShipMovement : MonoBehaviour
         currentStartPoint = transform.position;
         currentMoveLength = Vector3.Distance(currentStartPoint, currentDestination);
         t = 0f;
-        FuelPointMovingTowards = fuelPoint;
+        fuelPointMovingTowards = fuelPoint;
         FuelPointStandingOn = null;
-        onMovementBegin?.Invoke(this, FuelPointMovingTowards);
+        onMovementBegin?.Invoke(this, fuelPointMovingTowards);
         return true;
     }
 
@@ -70,21 +70,22 @@ public class ShipMovement : MonoBehaviour
     {
         if (!IsMoving)
         {
-            if (FuelPointStandingOn != null)
-            {
-                float fuelFillRate = 0.005f;
-                if (FuelPointStandingOn.ReduceFuelQuantity(fuelFillRate, out float quantityReallyRemoved))
-                {
-                    fuelManager.AddFuelAmount(FuelPointStandingOn.FuelPointType.fuelTypeSO.value.type, quantityReallyRemoved);
-                }
-            }
+            // Now in FuelScoopManager.
+            // if (FuelPointStandingOn != null)
+            // {
+            //     float fuelFillRate = 0.005f;
+            //     if (FuelPointStandingOn.ReduceFuelQuantity(fuelFillRate, out float quantityReallyRemoved))
+            //     {
+            //         fuelManager.AddFuelAmount(FuelPointStandingOn.FuelPointType.fuelTypeSO.value.type, quantityReallyRemoved);
+            //     }
+            // }
             return;
         }
 
         if (!fuelManager.HasFuel)
         {
             Debug.Log("No fuel left in fuel tank! Can't continue the space trip.");
-            FuelPointMovingTowards = null;
+            fuelPointMovingTowards = null;
             t = 1f;
             return;
         }
@@ -100,8 +101,8 @@ public class ShipMovement : MonoBehaviour
 
         if (t == 1f)
         {
-            FuelPointStandingOn = FuelPointMovingTowards;
-            FuelPointMovingTowards = null;
+            FuelPointStandingOn = fuelPointMovingTowards;
+            fuelPointMovingTowards = null;
             onMovementDone?.Invoke(this, FuelPointStandingOn);
         }
     }
