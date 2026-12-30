@@ -9,6 +9,7 @@ public class FuelScoopManager : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     [SerializeField] private Button button;
     [SerializeField] private ShipMovement shipMovement;
     [SerializeField] private FuelManager fuelManager;
+    [SerializeField] private float fuelFillRate = 0.0025f;
 
 
     private bool isButtonClicked;
@@ -32,34 +33,30 @@ public class FuelScoopManager : MonoBehaviour, IPointerDownHandler, IPointerUpHa
             return;
         }
 
-        float fuelFillRate = 0.0025f;
-        float fuelQuantityToRemoveThisFrame = Mathf.Min(fuelFillRate, shipMovement.FuelPointStandingOn.CurrentFuelQuantity);
-        if (fuelQuantityToRemoveThisFrame <= 0f)
+        float removableFuelQuantity = GetRemovableFuelQuantity();
+        if (removableFuelQuantity <= 0f)
         {
             return;
+        }
+
+        shipMovement.FuelPointStandingOn.ReduceFuelQuantity(removableFuelQuantity);
+        fuelManager.AddFuelAmount(shipMovement.FuelPointStandingOn.Data.fuelTypeSO.value.type, removableFuelQuantity);
+    }
+
+
+    private float GetRemovableFuelQuantity()
+    {
+        float removableFuelQuantity = Mathf.Min(fuelFillRate, shipMovement.FuelPointStandingOn.CurrentFuelQuantity);
+        if (removableFuelQuantity <= 0f)
+        {
+            return 0f;
         }
 
         float fuelEmptyAmount = fuelManager.GetFuelTankEmptyAmount(shipMovement.FuelPointStandingOn.Data.fuelTypeSO.value.type);
 
-        fuelQuantityToRemoveThisFrame = Mathf.Min(fuelQuantityToRemoveThisFrame, fuelEmptyAmount);
+        removableFuelQuantity = Mathf.Min(removableFuelQuantity, fuelEmptyAmount);
 
-        if (fuelQuantityToRemoveThisFrame <= 0f)
-        {
-            return;
-        }
-
-        //The tests are now made earlier, so we can simplie the following functions.
-        if (shipMovement.FuelPointStandingOn.TryReduceFuelQuantity(fuelQuantityToRemoveThisFrame, out float quantityReallyRemoved))
-        {
-            fuelManager.AddFuelAmount(shipMovement.FuelPointStandingOn.Data.fuelTypeSO.value.type, quantityReallyRemoved);
-        }
-
-
-
-        // if (shipMovement.FuelPointStandingOn.TryReduceFuelQuantity(fuelFillRate, out float quantityReallyRemoved))
-        // {
-        //     fuelManager.AddFuelAmount(shipMovement.FuelPointStandingOn.Data.fuelTypeSO.value.type, quantityReallyRemoved);
-        // }
+        return removableFuelQuantity;
     }
 
 

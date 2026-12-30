@@ -74,26 +74,20 @@ public class FuelPoint : MonoBehaviour, IPointerClickHandler
     }
 
 
-    public bool TryReduceFuelQuantity(float quantityToRemove, out float quantityReallyRemoved)
+    public void ReduceFuelQuantity(float quantityToRemove)
     {
         if (CurrentFuelQuantity <= 0f)
         {
-            quantityReallyRemoved = 0f;
-            return false;
+            return;
         }
-        float previousQuantity = CurrentFuelQuantity;
 
         quantityToRemove = Mathf.Max(0f, quantityToRemove);
 
         CurrentFuelQuantity -= quantityToRemove;
         CurrentFuelQuantity = Mathf.Max(0f, CurrentFuelQuantity);
 
-        quantityReallyRemoved = previousQuantity - CurrentFuelQuantity;
-
         UpdateSize();
         TryDeactivateFuelPoint(0f); // The ship is scooping fuel: only disable the fuel point if its totally empty.
-
-        return true;
     }
 
 
